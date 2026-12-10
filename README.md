@@ -1,56 +1,66 @@
-# Capptus Mineral Bloom
+# Capptus 2027 design system
 
-The company-wide Capptus design-system baseline, selected on 23 October 2026. Mineral Bloom replaces Raw Bloom as the active direction in this repository.
+vigente al 2026-12-10 · version 2027.1.0
 
-![Mineral Bloom visual reference](assets/mineral-bloom-preview.jpg)
-
-Warm limestone, mineral ink, coral and sun citron support the Baja collage imagery. Signature blue stays in small recurring details. The original Capptus logo and supplied wording remain unchanged.
+One set of rules for everything Capptus makes: the website, decks, social posts and documents. Built from the 2027 Brand Guidelines and the Color Atlas 2027. The website (`luchein-lab/capptus-website`) is the reference implementation on the web and uses the same values.
 
 ## Start here
 
-- [Visual reference](index.html): portable, self-contained documentation using local assets and fonts. Clone the repository and use the local preview command below. GitHub's file view shows the source.
-- [Design specification](design.md): palette, typography, imagery, layout and accessible colour pairs.
-- [JSON tokens](tokens/mineral-bloom.json) and [generated CSS](tokens/mineral-bloom.css).
-- [Selected Baja imagery](assets/imagery/baja/README.md) and [original logo](assets/README.md).
-- [Research basis](docs/mineral-bloom-research.md), [decision log](docs/decisions.md) and [validation record](docs/validation.md).
+| You are | Open |
+|---|---|
+| Anyone, first time | [`index.html`](index.html), the rendered reference (clone, then `python3 -m http.server 8000` and open `http://127.0.0.1:8000`) |
+| Design team (es-MX) | [`docs/guia-rapida.md`](docs/guia-rapida.md), the one-page guide in Spanish |
+| Designer or developer | [`DESIGN.md`](DESIGN.md), the full system |
+| An AI tool (Claude, Lovable, Stitch, Figma Make) | Give it [`DESIGN.md`](DESIGN.md). It follows the DESIGN.md format, tokens in the front matter |
+| Code | [`tokens/capptus-2027.css`](tokens/capptus-2027.css) or [`tokens/capptus-2027.json`](tokens/capptus-2027.json) |
 
-## Selected palette
+## The system in six lines
 
-| Colour | Hex | Role |
-| --- | --- | --- |
-| Limestone | `#F3E8D7` | Foundation and primary surface |
-| Mineral ink | `#23332F` | Type, structure and dark surfaces |
-| Warm coral | `#E89B86` | Leading expressive colour |
-| Sun citron | `#D5D83E` | Small energetic accents |
-| Signature blue | `#0094E2` | Small recurring signature details |
+1. Ocean Mist is the ground. Three worlds: light (Mist, Sand), deep (Cortez Blue), night (Desert Night).
+2. Capptus Blue is the one signal: the main action, the dot, the drawn line. Its lettering is Desert Night.
+3. Desert Clay, Cactus Bloom and Oasis are whole grounds and story codes, never buttons or links.
+4. Syne 700 for ideas, Inter for facts. No third family.
+5. Signatures: the dot label, the drawn line, the handoff drawing, the record card, the proof card with its source.
+6. Baja is the place. Generated imagery is atmosphere, never proof.
 
-Bricolage Grotesque is the display family; Manrope supports body copy, labels and controls. The reference implementation documents weights and semantic roles without claiming to be a complete product component library.
+## Palette
 
-## Use and validate
+| Name | Hex | Role |
+|---|---|---|
+| Ocean Mist | `#F7F8FA` | Main ground |
+| White Sand | `#EFF0EA` | Second ground |
+| Desert Night | `#242322` | Ink, night world |
+| Cortez Blue | `#16365C` | Deep world, links |
+| Capptus Blue | `#0094E2` | The signal |
+| Desert Clay | `#C87961` | Accent ground, retail |
+| Cactus Bloom | `#D4D65A` | Accent ground, the person |
+| Oasis | `#4FA395` | Accent ground, hospitality |
 
-Import `tokens/mineral-bloom.css` into an implementation, or consume the JSON source. Edit the JSON and regenerate the CSS with:
+## Change something
 
 ```sh
+# edit tokens/capptus-2027.json, then:
 python3 scripts/build_tokens.py
 python3 scripts/check_project.py
 ```
 
-No dependency installation is required for the documentation or checks. The visual reference works offline. For local browser review, run `python3 -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000`.
+The check measures all 36 allowed color pairs and the 6 forbidden ones, confirms the CSS is current, that DESIGN.md carries the same palette, that the logo is the master file, and that no em dash slipped in. It doesn't judge taste: a person reviews the result next to `index.html`.
+
+Changes go by pull request. A value that changes here changes on the website too (`src/styles/global.css` and `src/data/pairs.json` there).
 
 ## Structure
 
 ```text
-index.html                 Mineral Bloom visual reference
-styles/                    Reference layout and locally hosted font styles
-tokens/                    Selected palette, aliases and typography
-assets/                    Original logo, licensed fonts and selected imagery
-docs/                      Specification context, decisions and research
-archive/raw-bloom/         Superseded boards and exploration assets
-sources/manifest.json      Source provenance
-scripts/                   Token generation and package validation
-output/                    Local working material, excluded from Git
+DESIGN.md            The system: rules, tokens in front matter, formats, do's and don'ts
+index.html           Rendered reference, in Spanish
+tokens/              capptus-2027.json (source), capptus-2027.css (generated), pairs.json
+assets/logo/         The original logo (unchanged master), the negative logo, the bars
+assets/fonts/        Syne 700 and Inter variable, with their OFL licenses
+docs/                Quick guide (es-MX) and decision log
+scripts/             Token build and checks
+archive/             Mineral Bloom (Oct 2026) and Raw Bloom: history, not guidance
 ```
 
-Earlier work is retained in the [historical archive](archive/raw-bloom/README.md). Its colours and older typography are not current system guidance. The repository name remains unchanged for continuity: [luchein-lab/capptus-edge-design-system](https://github.com/luchein-lab/capptus-edge-design-system).
+## Rights
 
-Capptus artwork remains proprietary. Bundled font files retain their SIL Open Font License notices. See [distribution and provenance](docs/distribution.md).
+This repository is public. Public access is not a license to Capptus marks, artwork or imagery. The logo stays exactly as the master file. Syne and Inter keep their SIL Open Font License notices in `assets/fonts/`.

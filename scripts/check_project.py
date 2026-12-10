@@ -1,128 +1,107 @@
-"""Validate the current Mineral Bloom package without third-party dependencies."""
-from pathlib import Path
-from html.parser import HTMLParser
-from urllib.parse import unquote, urlsplit
+#!/usr/bin/env python3
+"""Check the Capptus 2027 design system. Exits 1 on any failure.
+
+    python3 scripts/check_project.py
+
+What it checks:
+1. tokens/capptus-2027.css is what scripts/build_tokens.py generates from the JSON.
+2. Every pair in tokens/pairs.json meets its minimum (text 4.5, large and graphic 3.0), and every
+   forbidden pair really fails 4.5.
+3. Every surface's ink, muted and link colors pass 4.5:1 on its ground.
+4. DESIGN.md's front matter carries the same eight palette hex values as the JSON.
+5. The original logo is byte-for-byte the master.
+6. No em dash in DESIGN.md, README.md, AGENTS.md, docs/ or index.html.
+
+It does not prove visual quality, layout or full accessibility. A person still reviews index.html.
+"""
+from __future__ import annotations
+
 import hashlib
 import json
 import re
 import sys
-from build_tokens import render
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REQUIRED = ['README.md', 'AGENTS.md', 'design.md', 'index.html',
-            'docs/project-brief.md', 'docs/decisions.md', 'docs/distribution.md',
-            'docs/mineral-bloom-research.md', 'docs/validation.md',
-            'sources/manifest.json', 'assets/manifest.json',
-            'archive/raw-bloom/manifest.json', 'tokens/mineral-bloom.json',
-            'tokens/mineral-bloom.css', 'styles/mineral-bloom.css',
-            'scripts/reference.js', 'assets/mineral-bloom-preview.jpg',
-            'assets/fonts/bricolage-grotesque-OFL.txt', 'assets/fonts/manrope-OFL.txt']
-errors = []
+sys.path.insert(0, str(ROOT / "scripts"))
+import build_tokens  # noqa: E402
+
+LOGO_SHA = "55f5309be7b3d0e8c36c35c99188a98a6451e15c461bf03ea815af8fb2c73886"
+MIN = {"text": 4.5, "large": 3.0, "graphic": 3.0}
+
+failures: list[str] = []
 
 
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+def lum(hex_: str) -> float:
+    h = hex_.lstrip("#")
+    rgb = [int(h[i : i + 2], 16) / 255 for i in (0, 2, 4)]
+    rgb = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in rgb]
+    return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]
 
 
-def check_link(origin, target):
-    parts = urlsplit(target)
-    if parts.scheme or not parts.path:
-        return
-    destination = (origin.parent / unquote(parts.path)).resolve()
-    if not destination.is_relative_to(ROOT) or not destination.exists():
-        errors.append(f'Broken or nonportable link in {origin.relative_to(ROOT)}: {target}')
+def ratio(a: str, b: str) -> float:
+    la, lb = lum(a), lum(b)
+    return (max(la, lb) + 0.05) / (min(la, lb) + 0.05)
 
 
-for name in REQUIRED:
-    if not (ROOT / name).is_file():
-        errors.append(f'Missing required file: {name}')
+data = build_tokens.load()
+colors = {**{k: v["$value"] for k, v in data["color"]["palette"].items()},
+          **{k: v["$value"] for k, v in data["color"]["derived"].items()}}
 
-for source in json.loads((ROOT / 'sources/manifest.json').read_text())['sources']:
-    path = ROOT / source['path']
-    if not path.exists():
-        print(f'SKIP optional original reference: {source["id"]}')
-    elif digest(path) != source['sha256']:
-        errors.append(f'Source changed: {source["id"]}')
-    else:
-        print(f'PASS source integrity: {source["id"]}')
+# 1. Generated CSS is current.
+css_path = ROOT / "tokens" / "capptus-2027.css"
+if not css_path.exists() or css_path.read_text(encoding="utf-8") != build_tokens.build(data):
+    failures.append("tokens/capptus-2027.css is stale: run python3 scripts/build_tokens.py")
 
-files = [ROOT / 'README.md', ROOT / 'AGENTS.md', ROOT / 'design.md']
-for directory in ['docs', 'assets', 'archive', 'tokens']:
-    files.extend((ROOT / directory).rglob('*.md'))
-    for path in (ROOT / directory).rglob('*.json'):
-        try:
-            json.loads(path.read_text())
-        except (ValueError, UnicodeError):
-            errors.append(f'Invalid JSON: {path.relative_to(ROOT)}')
-for path in files:
-    for target in re.findall(r'\[[^\]]+\]\(([^)]+)\)', path.read_text()):
-        check_link(path, target)
+# 2. Pairs.
+pairs = json.loads((ROOT / "tokens" / "pairs.json").read_text(encoding="utf-8"))
+checked = 0
+for p in pairs["pairs"]:
+    r = ratio(colors[p["fg"]], colors[p["bg"]])
+    checked += 1
+    need = MIN.get(p["kind"])
+    if need and r < need:
+        failures.append(f"pair {p['fg']} on {p['bg']} ({p['kind']}) is {r:.2f}, needs {need}")
+for p in pairs["forbidden"]:
+    r = ratio(colors[p["fg"]], colors[p["bg"]])
+    if r >= 4.5:
+        failures.append(f"forbidden pair {p['fg']} on {p['bg']} passes at {r:.2f}; take it off the forbidden list")
 
-count = 0
-for name in ['assets/manifest.json', 'archive/raw-bloom/manifest.json']:
-    manifest = ROOT / name
-    if not manifest.exists():
+# 3. Surfaces.
+def ref(r: str) -> str:
+    return r.strip("{}").split(".")[-1]
+
+for name, s in data["surface"].items():
+    if name.startswith("$"):
         continue
-    for entry in json.loads(manifest.read_text())['files']:
-        path = ROOT / entry['path']
-        if not path.is_file() or digest(path) != entry['sha256']:
-            errors.append(f'Package integrity failed: {entry["path"]}')
-        count += 1
-print(f'Checked {count} packaged file checksums')
+    ground = colors[ref(s["ground"])]
+    for role in ("ink", "muted", "link"):
+        r = ratio(colors[ref(s[role])], ground)
+        if r < 4.5:
+            failures.append(f"surface {name}: {role} is {r:.2f} on its ground")
 
-logo = ROOT / 'assets/logo/capptus-original.png'
-if digest(logo) != '55f5309be7b3d0e8c36c35c99188a98a6451e15c461bf03ea815af8fb2c73886':
-    errors.append('Original logo changed')
-if (ROOT / 'tokens/mineral-bloom.css').read_text() != render():
-    errors.append('Generated CSS is stale; run python3 scripts/build_tokens.py')
+# 4. DESIGN.md front matter matches the palette.
+design = (ROOT / "DESIGN.md").read_text(encoding="utf-8")
+front = design.split("---")[1] if design.startswith("---") else ""
+for name, tok in data["color"]["palette"].items():
+    if not re.search(rf"^\s+{re.escape(name)}:\s*\"{re.escape(tok['$value'])}\"", front, re.M | re.I):
+        failures.append(f"DESIGN.md front matter: {name} is not {tok['$value']}")
 
+# 5. Logo.
+logo = ROOT / "assets" / "logo" / "capptus-original.png"
+if hashlib.sha256(logo.read_bytes()).hexdigest() != LOGO_SHA:
+    failures.append("assets/logo/capptus-original.png is not the master logo")
 
-class ReferenceParser(HTMLParser):
-    def handle_starttag(self, tag, attrs):
-        values = dict(attrs)
-        for key in ['href', 'src']:
-            if key in values:
-                check_link(ROOT / 'index.html', values[key])
-        if tag == 'img' and not values.get('alt'):
-            errors.append('Reference image is missing an alt description')
+# 6. Em dashes.
+texts = [ROOT / "DESIGN.md", ROOT / "README.md", ROOT / "AGENTS.md", ROOT / "index.html", *sorted((ROOT / "docs").glob("*.md"))]
+for t in texts:
+    if t.exists() and "—" in t.read_text(encoding="utf-8"):
+        failures.append(f"em dash in {t.relative_to(ROOT)}")
 
-
-html = (ROOT / 'index.html').read_text()
-ReferenceParser().feed(html)
-for path in (ROOT / 'styles').glob('*.css'):
-    for target in re.findall(r'url\(["\']?([^\)"\']+)', path.read_text()):
-        check_link(path, target)
-for forbidden in ['window.openai', 'localhost', '/Users/', 'http://127.0.0.1']:
-    if forbidden in html or forbidden in (ROOT / 'scripts/reference.js').read_text():
-        errors.append(f'Nonportable runtime reference: {forbidden}')
-for filename in re.findall(r'<option value="([^"]+)"', html):
-    if not (ROOT / 'assets/imagery/baja/images' / (filename + '.png')).is_file():
-        errors.append(f'Missing selectable collage: {filename}')
-
-
-def luminance(value):
-    rgb = [int(value[i:i+2], 16) / 255 for i in (1, 3, 5)]
-    linear = [v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4 for v in rgb]
-    return sum(v * w for v, w in zip(linear, [.2126, .7152, .0722]))
-
-
-def contrast(a, b):
-    lo, hi = sorted([luminance(a), luminance(b)])
-    return (hi + .05) / (lo + .05)
-
-
-tokens = json.loads((ROOT / 'tokens/mineral-bloom.json').read_text())['color']
-for name, entry in tokens.items():
-    if entry['value'] not in html or entry['value'] not in (ROOT / 'design.md').read_text():
-        errors.append(f'Token missing from visual reference or specification: {name}')
-for background in ['limestone', 'warm-coral', 'sun-citron']:
-    ratio = contrast(tokens['mineral-ink']['value'], tokens[background]['value'])
-    if ratio < 4.5:
-        errors.append(f'Text contrast below 4.5:1 for mineral ink on {background}')
-    print(f'Contrast mineral ink / {background}: {ratio:.2f}:1')
-
-if errors:
-    print('\n'.join(errors), file=sys.stderr)
+if failures:
+    print("FAIL")
+    for f in failures:
+        print(" -", f)
     sys.exit(1)
-print('PASS package integrity, original logo, local links, token agreement and selected text contrast')
-print('Browser review, audience acceptance and full accessibility conformance are separate checks.')
+print(f"OK: CSS current, {checked} pairs and {len(pairs['forbidden'])} forbidden pairs measured, "
+      f"{len([k for k in data['surface'] if not k.startswith('$')])} surfaces, front matter, logo, no em dashes.")

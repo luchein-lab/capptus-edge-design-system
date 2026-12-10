@@ -1,56 +1,411 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="es-MX">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Capptus Mineral Bloom: the selected company-wide colour, typography and imagery system.">
-  <title>Capptus · Mineral Bloom</title>
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="tokens/mineral-bloom.css">
-  <link rel="stylesheet" href="styles/mineral-bloom.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capptus 2027 · Sistema de diseño</title>
+<link rel="stylesheet" href="tokens/capptus-2027.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { font-synthesis: none; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; font-family: var(--font-text); font-size: var(--text-body); line-height: 1.6; background: var(--color-ground); color: var(--color-ink); }
+  h1, h2, h3, h4, p { margin: 0; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  img { display: block; max-width: 100%; }
+  a { color: var(--color-link); text-underline-offset: 0.18em; }
+  :focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+  .wrap { max-width: var(--content-max); margin-inline: auto; padding-inline: var(--gutter); }
+  .section { padding-block: var(--section-space); }
+  .rail { display: grid; gap: var(--space-8); }
+  @media (min-width: 64em) {
+    .rail { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); }
+    .rail > .rail-label { grid-column: 1 / 4; }
+    .rail > .rail-body { grid-column: 4 / 13; }
+  }
+  .stack > * + * { margin-top: var(--space-6); }
+  .muted { color: var(--color-muted); }
+
+  .dot-label { position: relative; isolation: isolate; display: block; width: fit-content; padding-left: 0.85em;
+    color: var(--color-label); font-family: var(--font-display); font-weight: 700; font-size: var(--text-label);
+    line-height: 0.95; letter-spacing: -0.065em; }
+  .dot-label::before { content: ''; position: absolute; z-index: -1; top: -0.32em; left: 0; width: 1.48em; height: 1.48em;
+    border-radius: 50%; background: var(--color-dot); }
+  .dot-label--lg { font-size: var(--text-h3); letter-spacing: -0.075em; }
+
+  .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-6);
+    border-radius: var(--radius-pill); font: 600 1rem/1 var(--font-text); text-decoration: none; border: 1px solid transparent; }
+  .button--primary { background: var(--p-blue); color: var(--p-night); }
+  .button--secondary { background: transparent; color: var(--color-ink); border-color: currentColor; }
+  .button--cased { box-shadow: 0 0 0 1.5px var(--p-night); }
+  .buttons { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .chip { display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--space-4); border-radius: var(--radius-pill);
+    border: 1px solid var(--color-line); font-size: var(--text-small); }
+
+  /* Hero */
+  .hero { position: relative; overflow: hidden; }
+  .hero .field { position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(60% 70% at 105% 110%, rgb(0 148 226 / 0.55), transparent 70%),
+      radial-gradient(40% 50% at 90% 100%, rgb(200 121 97 / 0.35), transparent 70%),
+      radial-gradient(50% 40% at 100% 0%, rgb(22 54 92 / 0.9), transparent 70%); }
+  .hero .wrap { position: relative; z-index: 1; padding-block: var(--space-12) var(--section-space); }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: clamp(4rem, 10vw, 9rem); }
+  .hero-top img { width: 168px; }
+  .folio { font: 600 var(--text-meta)/1 var(--font-text); letter-spacing: 0.04em; color: var(--color-muted); }
+  .hero .statement { max-width: 34ch; }
+
+  /* Worlds */
+  .worlds { display: grid; gap: var(--space-4); }
+  @media (min-width: 56em) { .worlds { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .world { border-radius: var(--radius-panel); padding: var(--space-10) var(--space-8); display: grid; gap: var(--space-5); align-content: start; min-height: 24rem; }
+  .world--mist { outline: 1px solid var(--p-night-14); outline-offset: -1px; }
+
+  /* Palette */
+  .swatches { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+  .swatch { border-radius: var(--radius-card); padding: var(--space-6); min-height: 12rem; display: flex; flex-direction: column; justify-content: space-between; }
+  .swatch--mist { outline: 1px solid var(--p-night-14); outline-offset: -1px; }
+  .swatch h3 { font: 700 var(--text-h4)/1.2 var(--font-display); letter-spacing: -0.025em; }
+  .swatch dl { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--space-3); margin: 0; font-size: var(--text-small); }
+  .swatch dt { font-weight: 600; } .swatch dd { margin: 0; }
+
+  /* Rows and pairs */
+  .rows { border-top: 1px solid var(--color-line); }
+  .row { display: grid; gap: var(--space-2) var(--space-6); padding: var(--space-4) 0; border-bottom: 1px solid var(--color-line); }
+  @media (min-width: 48em) { .row { grid-template-columns: 9rem minmax(0, 1fr) 6rem 9rem; align-items: center; } }
+  .sample { border-radius: var(--radius-control); padding: var(--space-2) var(--space-4); font-weight: 600; text-align: center; }
+  .ratio { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .verdict--no { color: var(--p-error); font-weight: 600; }
+
+  /* Type */
+  .type-row { display: grid; gap: var(--space-2); padding: var(--space-6) 0; border-bottom: 1px solid var(--color-line); }
+  @media (min-width: 56em) { .type-row { grid-template-columns: 12rem minmax(0, 1fr); align-items: baseline; } }
+  .type-row .spec { font-size: var(--text-meta); color: var(--color-muted); }
+
+  /* Signatures */
+  .sig-grid { display: grid; gap: var(--space-4); }
+  @media (min-width: 56em) { .sig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tile { border-radius: var(--radius-card); padding: var(--space-8); display: grid; gap: var(--space-5); align-content: start; }
+  .tile--line { outline: 1px solid var(--p-night-14); outline-offset: -1px; }
+  .lines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); }
+  .lines svg { width: 100%; height: auto; overflow: visible; }
+  .lines path { fill: none; stroke: var(--p-blue); stroke-width: 6; stroke-linecap: round; }
+  .lines figcaption { font-size: var(--text-meta); color: var(--color-muted); margin-top: var(--space-2); }
+  figure { margin: 0; }
+  .proof { border-radius: var(--radius-card); padding: var(--space-8); display: grid; gap: var(--space-3); min-height: 22rem; align-content: space-between; }
+  .proof .fig { font: 700 var(--text-figure)/0.9 var(--font-display); letter-spacing: -0.055em; }
+  .proof .measure { font-weight: 600; }
+  .proof .source { font-size: var(--text-meta); border-top: 1px solid currentColor; padding-top: var(--space-3); }
+  .note { display: inline-block; width: fit-content; font-size: var(--text-meta); font-weight: 600; border: 1px solid currentColor; border-radius: var(--radius-pill); padding: 2px var(--space-3); }
+  .record { background: var(--p-mist); color: var(--p-night); border-radius: var(--radius-card); box-shadow: var(--shadow-float); overflow: hidden; }
+  .record-head { padding: var(--space-6) var(--space-6) var(--space-4); display: grid; gap: var(--space-2); }
+  .record-head .value { font: 700 var(--text-h3)/1.08 var(--font-display); letter-spacing: -0.035em; }
+  .record dl { margin: 0; padding: 0 var(--space-6); }
+  .record dl div { display: grid; grid-template-columns: 8rem 1fr; gap: var(--space-3); padding: var(--space-3) 0; border-top: 1px solid var(--p-night-14); font-size: var(--text-small); }
+  .record dt { color: var(--p-night-70); } .record dd { margin: 0; }
+  .record .measure-strip { background: var(--p-oasis); padding: var(--space-4) var(--space-6); font-weight: 600; font-size: var(--text-small); margin-top: var(--space-3); }
+
+  /* Formats */
+  .formats { display: grid; gap: var(--space-6); }
+  @media (min-width: 64em) { .formats { grid-template-columns: 2fr 1fr; align-items: start; } }
+  .slide { aspect-ratio: 16 / 9; border-radius: var(--radius-control); overflow: hidden; position: relative; container-type: inline-size; }
+  .slide-inner { position: absolute; inset: 0; padding: 5cqw; display: flex; flex-direction: column; justify-content: space-between; }
+  .slide .s-title { font: 700 6.6cqw/0.98 var(--font-display); letter-spacing: -0.045em; max-width: 14ch; }
+  .slide .s-line { font-size: 1.6cqw; max-width: 50ch; }
+  .slide .s-foot { display: flex; justify-content: space-between; align-items: center; font: 500 0.95cqw/1 var(--font-text); letter-spacing: 0.02em; }
+  .slide .s-foot img { width: 8cqw; }
+  .slide .field { position: absolute; inset: 0; background:
+      radial-gradient(55% 80% at 100% 100%, rgb(0 148 226 / 0.6), transparent 70%),
+      radial-gradient(35% 50% at 85% 100%, rgb(212 214 90 / 0.25), transparent 70%); }
+  .slide .s-label { font-size: 1.7cqw; }
+  .slide-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-4); }
+  .slide .s-statement { font: 400 3.4cqw/1.2 var(--font-text); letter-spacing: -0.028em; max-width: 24ch; }
+  .slide .s-fig { font: 700 14cqw/0.9 var(--font-display); letter-spacing: -0.055em; }
+  .post { aspect-ratio: 1 / 1; border-radius: var(--radius-control); overflow: hidden; position: relative; container-type: inline-size; }
+  .post-inner { position: absolute; inset: 0; padding: 6cqw; display: flex; flex-direction: column; justify-content: space-between; }
+  .post-top { display: flex; justify-content: space-between; align-items: center; font: 600 2.2cqw/1 var(--font-text); letter-spacing: 0.04em; }
+  .post-top img { width: 22cqw; }
+  .post-bottom { display: flex; justify-content: space-between; align-items: end; gap: 4cqw; }
+  .post .p-title { font: 700 8.2cqw/0.98 var(--font-display); letter-spacing: -0.045em; }
+  .post .dots { display: flex; gap: 1cqw; } .post .dots span { width: 3.2cqw; height: 3.2cqw; border-radius: 50%; }
+  .tides { position: absolute; left: 0; right: 0; top: 22%; height: 52%; }
+
+  /* Do and don't */
+  .dd { display: grid; gap: var(--space-4); }
+  @media (min-width: 56em) { .dd { grid-template-columns: 1fr 1fr; } }
+  .dd ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--space-2); }
+
+  footer .wrap { padding-block: var(--space-16); display: flex; flex-wrap: wrap; gap: var(--space-6); justify-content: space-between; align-items: center; }
+  footer img { width: 140px; }
+</style>
 </head>
 <body>
-  <a class="skip-link" href="#system">Skip to design system</a>
-  <header class="masthead">
-    <img src="assets/logo/capptus-original.png" width="1169" height="364" alt="Capptus" class="logo">
-    <div><span class="eyebrow">Company-wide design system</span><span class="edition">Mineral Bloom / 1.0</span></div>
-  </header>
-  <main id="system">
-    <section class="introduction" aria-labelledby="title">
-      <div class="intro-text"><p class="eyebrow">Selected direction · 23 October 2026</p><h1 id="title">Mineral Bloom</h1><p>Warm materials. Clear structure.<br>A small electric signature.</p></div>
-      <div class="intro-note">Limestone and mineral ink form the foundation. Coral carries expression. Citron adds energy. Signature blue remains a deliberate detail.</div>
-    </section>
-    <section class="brand-specimen" aria-label="Mineral Bloom application with the original Capptus logo">
-      <div class="specimen-header"><img src="assets/logo/capptus-original.png" width="1169" height="364" alt="Original Capptus logo" class="logo"><span>Your Digital Oasis<br>for Growth</span></div>
-      <div class="specimen-body"><div class="specimen-copy"><h2 lang="es">Menos ruido,<br>más crecimiento</h2><span class="signature-mark" aria-hidden="true"></span></div><img id="collage" src="assets/imagery/baja/images/01-cardon-and-cove.png" width="1536" height="1024" alt="Cardón and cove: generated Baja collage with coral cactus bloom, cream paper and blue sea"></div>
-      <div class="specimen-footer"><span>HUMAN CRAFTED. AI AMPLIFIED.<br>SCALED WITH SALESFORCE.</span><span class="accent-mark" aria-hidden="true">+</span></div>
-    </section>
-    <div class="image-controls"><label for="image-select">Explore the selected imagery</label><select id="image-select">
-      <option value="01-cardon-and-cove">Cardón and cove</option><option value="02-dunes-and-bloom">Dunes and bloom</option><option value="03-tidal-stone">Tidal stone</option><option value="04-desert-spines">Desert spines</option><option value="05-coastal-horizon">Coastal horizon</option><option value="06-mineral-arch">Mineral arch</option>
-    </select><span class="image-status" id="image-status" aria-live="polite">Generated concept imagery</span></div>
-    <section class="system-section" aria-labelledby="colour-title">
-      <div class="section-heading"><span class="eyebrow">01 / Colour</span><h2 id="colour-title">One family.<br>Distinct roles.</h2></div>
-      <div class="palette" aria-label="Selected Mineral Bloom palette">
-        <div class="colour"><div class="swatch limestone"></div><h3>Limestone</h3><code>#F3E8D7</code><p>Foundation</p></div>
-        <div class="colour"><div class="swatch mineral-ink"></div><h3>Mineral ink</h3><code>#23332F</code><p>Type and structure</p></div>
-        <div class="colour"><div class="swatch warm-coral"></div><h3>Warm coral</h3><code>#E89B86</code><p>Expression</p></div>
-        <div class="colour"><div class="swatch sun-citron"></div><h3>Sun citron</h3><code>#D5D83E</code><p>Punctuation</p></div>
-        <div class="colour"><div class="swatch signature-blue"></div><h3>Signature blue</h3><code>#0094E2</code><p>Small signature details</p></div>
+
+<header class="hero" data-surface="night">
+  <div class="field" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-top">
+      <img src="assets/logo/capptus-negative.png" alt="Capptus">
+      <span class="folio">2027 / SISTEMA</span>
+    </div>
+    <div class="stack">
+      <span class="dot-label dot-label--lg">sistema de diseño</span>
+      <h1 class="type-hero">Un sistema.<br>Todas las piezas.</h1>
+      <p class="type-statement statement">El sitio, los decks, las redes y los documentos de Capptus salen de las mismas reglas: un lugar, una línea y un solo azul.</p>
+      <div class="buttons">
+        <a class="button button--primary" href="DESIGN.md">Leer DESIGN.md</a>
+        <a class="button button--secondary" href="tokens/capptus-2027.json">Ver los tokens</a>
       </div>
-      <div class="usage-grid"><div><h3>Start with the foundation</h3><p>Limestone and mineral ink lead business documents. Use coral for selected panels and citron for small moments of emphasis.</p></div><div><h3>Give the imagery room</h3><p>The collages already carry rock, cactus and sea colours. Keep surrounding layouts clear and choose one leading expressive colour.</p></div><div><h3>Keep blue deliberate</h3><p>Preserve the original logo. Use the signature-blue token in recurring details without making it the dominant background.</p></div></div>
-    </section>
-    <section class="system-section" aria-labelledby="type-title">
-      <div class="section-heading"><span class="eyebrow">02 / Typography</span><h2 id="type-title">Human expression.<br>Everyday clarity.</h2></div>
-      <div class="type-grid"><div class="type-display"><p class="eyebrow">Bricolage Grotesque / display 700</p><p class="large-type" lang="es">Menos ruido,<br>más crecimiento</p><p class="specimen-alphabet" lang="es">Aa Bb Cc Ññ ÁÉÍÓÚ</p></div><div class="type-body"><p class="eyebrow">Manrope / body 400 · labels 600</p><p>Your Digital Oasis for Growth</p><p class="body-sample">Use direct language, clear hierarchy and comfortable spacing. Preserve accents and supplied bilingual wording.</p><p class="body-sample" lang="es">Diseño, tecnología, creatividad.<br>Aa Bb Cc Ññ ÁÉÍÓÚ · 0123456789</p></div></div>
-    </section>
-    <section class="system-section" aria-labelledby="contrast-title">
-      <div class="section-heading"><span class="eyebrow">03 / Accessible pairs</span><h2 id="contrast-title">Contrast gives<br>the colour purpose.</h2></div>
-      <div class="contrast-grid"><div class="pair paper-pair"><strong>10.93:1</strong><span>Mineral ink on limestone</span></div><div class="pair coral-pair"><strong>5.97:1</strong><span>Mineral ink on coral</span></div><div class="pair citron-pair"><strong>8.65:1</strong><span>Mineral ink on citron</span></div><div class="pair inverse-pair"><strong>10.93:1</strong><span>Limestone on mineral ink</span></div></div>
-      <p class="contrast-note">Signature blue on limestone is 2.74:1. Use that pairing for nonessential decoration, not text, essential icons or focus indicators. These sRGB pair checks do not constitute a full accessibility audit.</p>
-    </section>
-    <section class="system-section resources" aria-labelledby="resource-title"><div><p class="eyebrow">04 / Reusable system</p><h2 id="resource-title">Ready to build from.</h2><p>One token source, unchanged artwork, local fonts and a shared image library.</p></div><div class="resource-links"><a href="design.md">Design specification</a><a href="tokens/mineral-bloom.json">JSON tokens</a><a href="tokens/mineral-bloom.css">CSS tokens</a><a href="docs/mineral-bloom-research.md">Research and rationale</a><a href="assets/imagery/baja/README.md">Image library and provenance</a><a href="docs/validation.md">Validation record</a></div></section>
-  </main>
-  <footer class="page-footer"><span>Capptus · Mineral Bloom · Selected repository baseline</span><a href="archive/raw-bloom/README.md">Earlier exploration archive</a></footer>
-  <script src="scripts/reference.js"></script>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="section" data-surface="mist" aria-labelledby="t-mundos">
+    <div class="wrap rail">
+      <div class="rail-label"><span class="dot-label">tres mundos</span></div>
+      <div class="rail-body stack">
+        <h2 class="type-h2" id="t-mundos">Cada pieza vive en un mundo, y el mundo decide los colores.</h2>
+        <p class="type-lead muted">Una banda, una lámina o una tarjeta declara su fondo. La tinta, el texto secundario, los enlaces y el foco salen solos de ahí.</p>
+        <div class="worlds">
+          <div class="world world--mist" data-surface="mist">
+            <span class="dot-label">claro</span>
+            <h3 class="type-h3">Ocean Mist es la casa.</h3>
+            <p class="muted">Explicar, listar, llenar un formulario. White Sand alterna las bandas.</p>
+            <p><a href="#t-mundos">Un enlace en Cortez Blue</a></p>
+            <div class="buttons"><span class="button button--primary">Hablar con el agente</span></div>
+          </div>
+          <div class="world" data-surface="cortez">
+            <span class="dot-label">profundo</span>
+            <h3 class="type-h3">Cortez Blue carga el peso.</h3>
+            <p class="muted">Una promesa, un método, el cierre de una página o de un deck.</p>
+            <p><a href="#t-mundos">Un enlace en Ocean Mist</a></p>
+            <div class="buttons"><span class="button button--primary">Hablar con el agente</span></div>
+          </div>
+          <div class="world" data-surface="night">
+            <span class="dot-label">noche</span>
+            <h3 class="type-h3">Desert Night enmarca.</h3>
+            <p class="muted">El pie, la placa sobre una foto, la portada, el agente a las 11 de la noche.</p>
+            <p><a href="#t-mundos">Un enlace en Ocean Mist</a></p>
+            <div class="buttons"><span class="button button--primary">Hablar con el agente</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-surface="sand" aria-labelledby="t-paleta">
+    <div class="wrap rail">
+      <div class="rail-label"><span class="dot-label">paleta</span></div>
+      <div class="rail-body stack">
+        <h2 class="type-h2" id="t-paleta">Ocho colores. Uno es la señal.</h2>
+        <p class="type-lead muted">Capptus Blue marca lo que trabaja para el cliente. Clay, Bloom y Oasis son fondos y códigos, nunca botones.</p>
+        <div class="swatches">
+          <div class="swatch swatch--mist" data-surface="mist"><h3>Ocean Mist</h3><dl><dt>Hex</dt><dd>#F7F8FA</dd><dt>Rol</dt><dd>Fondo principal</dd><dt>Night</dt><dd>14.76</dd></dl></div>
+          <div class="swatch" data-surface="sand" style="outline:1px solid var(--p-night-14);outline-offset:-1px"><h3>White Sand</h3><dl><dt>Hex</dt><dd>#EFF0EA</dd><dt>Rol</dt><dd>Segundo fondo</dd><dt>Night</dt><dd>13.69</dd></dl></div>
+          <div class="swatch" data-surface="night"><h3>Desert Night</h3><dl><dt>Hex</dt><dd>#242322</dd><dt>Rol</dt><dd>Tinta y mundo noche</dd><dt>Mist</dt><dd>14.76</dd></dl></div>
+          <div class="swatch" data-surface="cortez"><h3>Cortez Blue</h3><dl><dt>Hex</dt><dd>#16365C</dd><dt>Rol</dt><dd>Mundo profundo, enlaces</dd><dt>Mist</dt><dd>11.51</dd></dl></div>
+          <div class="swatch" data-surface="blue"><h3>Capptus Blue</h3><dl><dt>Hex</dt><dd>#0094E2</dd><dt>Rol</dt><dd>La señal</dd><dt>Night</dt><dd>4.73</dd></dl></div>
+          <div class="swatch" data-surface="clay"><h3>Desert Clay</h3><dl><dt>Hex</dt><dd>#C87961</dd><dt>Rol</dt><dd>Fondo. Retail</dd><dt>Night</dt><dd>4.75</dd></dl></div>
+          <div class="swatch" data-surface="bloom"><h3>Cactus Bloom</h3><dl><dt>Hex</dt><dd>#D4D65A</dd><dt>Rol</dt><dd>Fondo. La persona</dd><dt>Night</dt><dd>10.13</dd></dl></div>
+          <div class="swatch" data-surface="oasis"><h3>Oasis</h3><dl><dt>Hex</dt><dd>#4FA395</dd><dt>Rol</dt><dd>Fondo. Hotelería</dd><dt>Night</dt><dd>5.23</dd></dl></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-surface="mist" aria-labelledby="t-pares">
+    <div class="wrap rail">
+      <div class="rail-label"><span class="dot-label">contraste</span></div>
+      <div class="rail-body stack">
+        <h2 class="type-h2" id="t-pares">Los pares que más se equivocan.</h2>
+        <p class="type-lead muted">Texto normal pide 4.5:1. Texto grande y gráficos, 3:1. Los 36 pares permitidos están en <code>tokens/pairs.json</code>.</p>
+        <div class="rows">
+          <div class="row"><span class="sample" style="background:var(--p-blue);color:var(--p-night)">Botón</span><span>Desert Night sobre Capptus Blue</span><span class="ratio">4.73</span><span>Texto</span></div>
+          <div class="row"><span class="sample" style="background:var(--p-blue);color:#fff">Botón</span><span>Blanco sobre Capptus Blue</span><span class="ratio">3.32</span><span class="verdict--no">Nunca en un botón</span></div>
+          <div class="row"><span class="sample" style="background:var(--p-mist);color:var(--p-blue);outline:1px solid var(--p-night-14)">Enlace</span><span>Capptus Blue sobre Ocean Mist</span><span class="ratio">3.12</span><span class="verdict--no">Solo líneas y puntos</span></div>
+          <div class="row"><span class="sample" style="background:var(--p-clay);color:var(--p-night)">Texto</span><span>Desert Night sobre Desert Clay</span><span class="ratio">4.75</span><span>Texto</span></div>
+          <div class="row"><span class="sample" style="background:var(--p-oasis);color:var(--p-mist)">Texto</span><span>Ocean Mist sobre Oasis</span><span class="ratio">2.82</span><span class="verdict--no">Prohibido</span></div>
+          <div class="row"><span class="sample" style="background:var(--p-cortez);color:var(--p-bloom)">Foco</span><span>Cactus Bloom sobre Cortez Blue</span><span class="ratio">7.90</span><span>Anillo de foco</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-surface="sand" aria-labelledby="t-tipo">
+    <div class="wrap rail">
+      <div class="rail-label"><span class="dot-label">tipografía</span></div>
+      <div class="rail-body">
+        <h2 class="type-h2" id="t-tipo" style="margin-bottom:var(--space-8)">Syne para las ideas. Inter para los hechos.</h2>
+        <div class="type-row"><span class="spec">Hero · Syne 700 · 42 a 104px</span><span class="type-hero">Una idea por pieza.</span></div>
+        <div class="type-row"><span class="spec">H2 · Syne 700 · 34 a 70px</span><span class="type-h2">Tu anuncio funcionó.</span></div>
+        <div class="type-row"><span class="spec">H3 · Syne 700 · 24 a 34px</span><span class="type-h3">El agente contesta el sábado.</span></div>
+        <div class="type-row"><span class="spec">Cifra · Syne 700 · 56 a 120px</span><span class="type-figure">11:04</span></div>
+        <div class="type-row"><span class="spec">Frase · Inter 400 · 23 a 38px</span><span class="type-statement">El lunes a las 9, la persona correcta tiene la venta y la conversación completa.</span></div>
+        <div class="type-row"><span class="spec">Cuerpo · Inter 400 · 17px</span><span class="type-body">Conectamos los datos de tus clientes, los agentes de IA y las campañas, y los operamos contigo cada semana. Ñandú, acción, cigüeña: los acentos están completos.</span></div>
+        <div class="type-row"><span class="spec">Meta · Inter 500 · 13px</span><span class="type-meta">Fuente: inventario de pruebas de Capptus, diciembre de 2026</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-surface="mist" aria-labelledby="t-firmas">
+    <div class="wrap rail">
+      <div class="rail-label"><span class="dot-label">firmas</span></div>
+      <div class="rail-body stack">
+        <h2 class="type-h2" id="t-firmas">Lo que es nuestro. Se usa igual cada vez.</h2>
+        <div class="sig-grid">
+          <div class="tile tile--line" data-surface="mist">
+            <span class="dot-label">la línea</span>
+            <p class="muted">Un trazo de Capptus Blue, puntas redondas. Muestra cómo viaja una solicitud. Una línea por idea.</p>
+            <div class="lines">
+              <figure><svg viewBox="12 52 616 104" aria-hidden="true"><path d="M 20 148 C 200 148 380 60 620 60"/></svg><figcaption>horizonte: sube y se asienta</figcaption></figure>
+              <figure><svg viewBox="12 42 616 114" aria-hidden="true"><path d="M 20 148 C 170 148 200 36 320 52 C 440 76 440 132 620 68"/></svg><figcaption>conexión: cruza de nivel y vuelve</figcaption></figure>
+              <figure><svg viewBox="12 36 616 144" aria-hidden="true"><path d="M 20 132 C 320 132 320 44 620 44"/><path d="M 192.4 119.2 C 380 132 470 172 620 172"/></svg><figcaption>rama: se divide en dos</figcaption></figure>
+              <figure><svg viewBox="12 32 616 130" aria-hidden="true"><path d="M 20 124 C 260 124 182 20 350 44 C 530 68 410 180 260 148 C 140 124 500 116 620 116"/></svg><figcaption>vuelta: regresa una vez y sigue</figcaption></figure>
+            </div>
+          </div>
+          <div class="tile" data-surface="cortez">
+            <span class="dot-label">la etiqueta con punto</span>
+            <p class="muted">Minúsculas, Syne 700, un disco azul detrás de la primera letra. Una por sección, en el riel.</p>
+            <div class="stack">
+              <span class="dot-label dot-label--lg">agentes de IA</span>
+              <span class="dot-label dot-label--lg">capptus academy</span>
+            </div>
+          </div>
+          <div class="proof" data-surface="clay">
+            <span class="note">Ilustrativo</span>
+            <div>
+              <div class="fig">+00%</div>
+              <p class="measure">Lo que mide la cifra, en una línea</p>
+              <p>Una frase de contexto. La cifra de un cliente es del cliente: Capptus reclama la construcción.</p>
+            </div>
+            <p class="source">Fuente: quién publicó la cifra y cuándo. Sin fuente no hay tarjeta.</p>
+          </div>
+          <div class="tile" data-surface="night">
+            <span class="dot-label">la ficha</span>
+            <p class="muted">Un registro como lo ve quien contesta. Marcada "ilustrativo" cuando no es real.</p>
+            <div class="record">
+              <div class="record-head"><span class="type-meta" style="color:var(--p-night-70)">Ficha del cliente · ilustrativo</span><span class="value">12 habitaciones, 14 a 16 de marzo</span></div>
+              <dl>
+                <div><dt>Llegó por</dt><dd>El anuncio del sábado</dd></div>
+                <div><dt>Asignado a</dt><dd>Coordinación de grupos</dd></div>
+                <div><dt>Siguiente paso</dt><dd>Llamada el lunes, 10:00</dd></div>
+              </dl>
+              <div class="measure-strip">Cita agendada por el agente</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-surface="cortez" aria-labelledby="t-comp">
+    <div class="wrap rail">
+      <div class="rail-label"><span class="dot-label">componentes</span></div>
+      <div class="rail-body stack">
+        <h2 class="type-h2" id="t-comp">Un azul por vista. El resto, en la tinta del mundo.</h2>
+        <div class="buttons">
+          <span class="button button--primary">Hablar con el agente</span>
+          <span class="button button--secondary">Ver cómo funciona</span>
+          <span class="chip">CRM</span><span class="chip">Agentes</span><span class="chip">Campañas</span>
+        </div>
+        <div class="rows">
+          <div class="row" style="grid-template-columns:minmax(0,1fr) auto"><span>Estrategia de datos</span><span class="muted">01</span></div>
+          <div class="row" style="grid-template-columns:minmax(0,1fr) auto"><span>CRM e integración</span><span class="muted">02</span></div>
+          <div class="row" style="grid-template-columns:minmax(0,1fr) auto"><span>Lealtad y ciclo de vida</span><span class="muted">03</span></div>
+        </div>
+        <p class="muted">Las listas son filas con líneas finas, no rejillas de tarjetas. El código de cada componente, con todos sus estados, vive en el sitio: <code>capptus-website/src/components/system/</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-surface="mist" aria-labelledby="t-formatos">
+    <div class="wrap rail">
+      <div class="rail-label"><span class="dot-label">formatos</span></div>
+      <div class="rail-body stack">
+        <h2 class="type-h2" id="t-formatos">Las mismas reglas fuera del sitio.</h2>
+        <p class="type-lead muted">Decks a 1920 por 1080, redes a 1080, documentos en carta. Propuestas en esta versión: se prueban con las primeras piezas.</p>
+        <div class="formats">
+          <div>
+            <div class="slide" data-surface="night">
+              <div class="field" aria-hidden="true"></div>
+              <div class="slide-inner" style="position:absolute;z-index:1">
+                <span class="dot-label s-label">propuesta</span>
+                <div>
+                  <p class="s-title">El crecimiento, construido para tu operación.</p>
+                  <p class="s-line" style="margin-top:2cqw;color:var(--color-muted)">Portada · Desert Night · campo degradado en la orilla</p>
+                </div>
+                <div class="s-foot"><img src="assets/logo/capptus-negative.png" alt="Capptus"><span>Capptus · 2027 / 01</span></div>
+              </div>
+            </div>
+            <div class="slide-row">
+              <div class="slide" data-surface="mist" style="outline:1px solid var(--p-night-14);outline-offset:-1px">
+                <div class="slide-inner"><span class="dot-label s-label">el problema</span><p class="s-statement">La venta se fue con alguien más porque nadie contestó el sábado.</p><div class="s-foot"><img src="assets/logo/capptus-original.png" alt="Capptus"><span>2027 / 04</span></div></div>
+              </div>
+              <div class="slide" data-surface="oasis">
+                <div class="slide-inner"><span class="note" style="font-size:1.3cqw">Ilustrativo</span><p class="s-fig">00%</p><div class="s-foot"><span>Fuente obligatoria</span><span>2027 / 09</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="post" data-surface="night">
+            <svg class="tides" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 40 C120 0 200 90 400 30 L400 70 C200 130 120 40 0 80Z" fill="#16365C"/>
+              <path d="M0 80 C120 40 200 130 400 70 L400 100 C200 160 120 70 0 110Z" fill="#0094E2"/>
+              <path d="M0 110 C120 70 200 160 400 100 L400 125 C200 185 120 95 0 135Z" fill="#4FA395"/>
+              <path d="M0 135 C120 95 200 185 400 125 L400 145 C200 205 120 115 0 155Z" fill="#D4D65A"/>
+              <path d="M0 155 C120 115 200 205 400 145 L400 165 C200 225 120 135 0 175Z" fill="#C87961"/>
+            </svg>
+            <div class="post-inner">
+              <div class="post-top"><img src="assets/logo/capptus-negative.png" alt="Capptus"><span>2027 / 06</span></div>
+              <div class="post-bottom"><p class="p-title">Marea alta</p><div class="dots" aria-hidden="true"><span style="background:#16365C"></span><span style="background:#0094E2"></span><span style="background:#4FA395"></span><span style="background:#D4D65A"></span><span style="background:#C87961"></span></div></div>
+            </div>
+          </div>
+        </div>
+        <p class="muted">El post sigue el marco del Color Atlas: logo arriba a la izquierda, folio arriba a la derecha, la idea abajo a la izquierda, un solo campo en medio. Las mareas como firma están propuestas, no aprobadas.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-surface="sand" aria-labelledby="t-reglas">
+    <div class="wrap rail">
+      <div class="rail-label"><span class="dot-label">sí y no</span></div>
+      <div class="rail-body stack">
+        <h2 class="type-h2" id="t-reglas">Tapa el logo. Si podría ser de otro, no está lista.</h2>
+        <div class="dd">
+          <div class="tile" data-surface="mist">
+            <h3 class="type-h4">Sí</h3>
+            <ul>
+              <li>Empezar en Ocean Mist y elegir el mundo a propósito.</li>
+              <li>Un botón azul por vista, con letra Desert Night.</li>
+              <li>Clay, Bloom y Oasis como fondos completos.</li>
+              <li>Una etiqueta con punto por sección, en el riel.</li>
+              <li>Escribir primero en español de México.</li>
+              <li>Cada cifra con su fuente al lado.</li>
+            </ul>
+          </div>
+          <div class="tile" data-surface="night">
+            <h3 class="type-h4">No</h3>
+            <ul>
+              <li>Blanco como fondo, o letra blanca sobre Capptus Blue.</li>
+              <li>Un acento en un botón, un enlace o un párrafo.</li>
+              <li>Texto directo sobre un degradado o una foto.</li>
+              <li>Un párrafo en Syne, o pesos inventados.</li>
+              <li>Un noveno color o una tercera familia.</li>
+              <li>Redibujar, recolorear o estirar el logo.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer data-surface="night">
+  <div class="wrap">
+    <img src="assets/logo/capptus-negative.png" alt="Capptus">
+    <span class="type-meta muted">Capptus 2027 · versión 2027.1.0 · vigente al 10 de diciembre de 2026</span>
+  </div>
+</footer>
 </body>
 </html>
