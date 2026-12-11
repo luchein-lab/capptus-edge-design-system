@@ -1,6 +1,6 @@
 # Guía rápida del sistema Capptus 2027
 
-vigente al 2026-12-10. Una página para diseño y contenido. El sistema completo está en `DESIGN.md`; la referencia visual, en `index.html`.
+vigente al 2026-12-11. Una página para diseño y contenido. El sistema completo está en `DESIGN.md`; la referencia visual, en `index.html`.
 
 ## Antes de abrir Figma, Pitch o Canva
 
@@ -14,11 +14,20 @@ vigente al 2026-12-10. Una página para diseño y contenido. El sistema completo
 
 | Firma | Cómo se usa |
 |---|---|
+| La marea | La línea con volumen: bandas de la paleta que siguen un camino. Entra siempre por un borde, nunca lleva texto encima y va una por vista. Se toma de `assets/tides/`, no se dibuja a mano |
+| Las barras | Las tres barras del logo, solas, significan que un agente está trabajando. Quietas, con las proporciones del logo; se mueven solo mientras el agente habla |
 | La etiqueta con punto | Minúsculas, Syne, un disco azul detrás de la primera letra. Una por sección, a la izquierda |
 | La línea | Un trazo azul, puntas redondas. Muestra cómo viaja una solicitud de un cliente a una persona. Una por idea |
 | El dibujo de traspaso | Contorno en Desert Night, rellenos planos de acento, la línea azul que lo cruza. Cada paso con su persona o sistema. "Ilustrativo" si es inventado |
 | La tarjeta de prueba | Fondo de acento, una cifra en Syne, qué mide, y la fuente abajo. Sin fuente no hay tarjeta |
 | Baja | Costa, desierto, cardón. Es atmósfera: nunca un cliente, un proyecto ni un lugar donde trabajamos |
+
+## Degradados, íconos y fotos
+
+- **Degradados:** son el clima, no la idea. Se elige uno de los 18 de la biblioteca (claro, azul profundo, carbón). Nunca uno nuevo, nunca texto encima, nunca delante de una marea.
+- **Íconos ilustrativos:** dibujados a mano, como los siete de The Capptus Way, y solo grandes (64 px o más).
+- **Íconos funcionales:** trazo de 24 px, grosor 1.75, puntas redondas, color de la tinta. Solo para acciones de interfaz. Borradores en `assets/icons/ui/`.
+- **Fotos:** tres registros. Lugar (Baja amplia), materia (la línea y la marea hechas papel o vidrio en el paisaje) y personas (solo fotos reales, con consentimiento). Las de lugar y materia hoy son generadas y llevan el crédito "Capptus concept imagery".
 
 ## Medidas por formato
 
@@ -46,4 +55,6 @@ El post sigue el marco del Color Atlas: logo arriba a la izquierda, folio arriba
 - Logos: `assets/logo/` (original, negativo y las barras).
 - Fuentes: `assets/fonts/` (Syne y Inter, licencia OFL, se pueden instalar).
 - Colores para Figma o código: `tokens/capptus-2027.json`.
-- Fotos y degradados: en la carpeta de marca de Capptus 2027 y en `capptus-image-bank`; no en este repositorio.
+- Mareas: `assets/tides/` (SVG listos para Figma, Pitch o Canva).
+- Íconos: `assets/icons/way/` y `assets/icons/ui/`.
+- Muestras de degradados y fotos: `assets/grounds/` y `assets/imagery/`. Los juegos completos están en la carpeta de marca de Capptus 2027 y en `capptus-image-bank`.

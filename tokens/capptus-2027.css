@@ -1,5 +1,5 @@
 /* Capptus 2027 design tokens. GENERATED from tokens/capptus-2027.json by scripts/build_tokens.py.
-   Version 2027.1.0. Do not edit by hand. */
+   Version 2027.2.0. Do not edit by hand. */
 
 @font-face { font-family: 'Syne'; font-style: normal; font-weight: 700; font-display: swap;
   src: url('../assets/fonts/syne/syne-latin-700-normal.woff2') format('woff2');
@@ -81,6 +81,8 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-out-soft: cubic-bezier(0.33, 1, 0.68, 1);
   --ease-main: cubic-bezier(0.65, 0.01, 0.05, 0.99);
+  --duration-tide: 1400ms;
+  --duration-wave: 260ms;
 }
 
 /* Surfaces. A band, slide, panel or card sets data-surface; the semantic colors follow. */

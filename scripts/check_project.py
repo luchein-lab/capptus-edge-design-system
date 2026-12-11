@@ -11,6 +11,9 @@ What it checks:
 4. DESIGN.md's front matter carries the same eight palette hex values as the JSON.
 5. The original logo is byte-for-byte the master.
 6. No em dash in DESIGN.md, README.md, AGENTS.md, docs/ or index.html.
+7. Every tide in tide.presets exists in assets/tides/, uses only palette colors, and (when shapely is
+   installed) matches what scripts/tides.py draws today.
+8. Functional icons in assets/icons/ui/ draw in currentColor only, on the 24px grid.
 
 It does not prove visual quality, layout or full accessibility. A person still reviews index.html.
 """
@@ -98,10 +101,41 @@ for t in texts:
     if t.exists() and "—" in t.read_text(encoding="utf-8"):
         failures.append(f"em dash in {t.relative_to(ROOT)}")
 
+# 7. Tides.
+hexes = {v.upper() for v in colors.values()}
+tide_dir = ROOT / "assets" / "tides"
+presets = data.get("tide", {}).get("presets", {})
+for name in presets:
+    f = tide_dir / f"{name}.svg"
+    if not f.exists():
+        failures.append(f"assets/tides/{name}.svg is missing: run python3 scripts/tides.py")
+        continue
+    for h in re.findall(r'(?:fill|stroke)="(#[0-9A-Fa-f]{6})"', f.read_text(encoding="utf-8")):
+        if h.upper() not in hexes:
+            failures.append(f"assets/tides/{name}.svg uses {h}, not a token color")
+tides_checked = "existence and colors"
+try:
+    import tides as tide_builder  # noqa: E402
+    import shapely  # noqa: F401
+    for fname, text in tide_builder.build_all(data).items():
+        f = tide_dir / fname
+        if f.exists() and f.read_text(encoding="utf-8") != text:
+            failures.append(f"assets/tides/{fname} is stale: run python3 scripts/tides.py")
+    tides_checked = "regenerated and compared"
+except ImportError:
+    pass
+
+# 8. Functional icons.
+for f in sorted((ROOT / "assets" / "icons" / "ui").glob("*.svg")):
+    t = f.read_text(encoding="utf-8")
+    if 'viewBox="0 0 24 24"' not in t or re.search(r"#[0-9A-Fa-f]{3,6}", t):
+        failures.append(f"{f.relative_to(ROOT)} must use viewBox 0 0 24 24 and currentColor only")
+
 if failures:
     print("FAIL")
     for f in failures:
         print(" -", f)
     sys.exit(1)
 print(f"OK: CSS current, {checked} pairs and {len(pairs['forbidden'])} forbidden pairs measured, "
-      f"{len([k for k in data['surface'] if not k.startswith('$')])} surfaces, front matter, logo, no em dashes.")
+      f"{len([k for k in data['surface'] if not k.startswith('$')])} surfaces, front matter, logo, no em dashes, "
+      f"{len(presets)} tides ({tides_checked}), functional icons.")

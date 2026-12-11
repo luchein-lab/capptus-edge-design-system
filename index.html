@@ -45,12 +45,16 @@
 
   /* Hero */
   .hero { position: relative; overflow: hidden; }
-  .hero .field { position: absolute; inset: 0; z-index: 0;
-    background:
-      radial-gradient(60% 70% at 105% 110%, rgb(0 148 226 / 0.55), transparent 70%),
-      radial-gradient(40% 50% at 90% 100%, rgb(200 121 97 / 0.35), transparent 70%),
-      radial-gradient(50% 40% at 100% 0%, rgb(22 54 92 / 0.9), transparent 70%); }
   .hero .wrap { position: relative; z-index: 1; padding-block: var(--space-12) var(--section-space); }
+  .hero-tide { width: 128%; max-width: none; margin: var(--space-10) -28% calc(var(--section-space) * -0.6) 0; }
+  @media (min-width: 64em) {
+    .hero .stack { max-width: 50%; }
+    .hero-tide { position: absolute; z-index: 0; right: -14%; top: 50%; width: min(62vw, 980px); margin: 0; transform: translateY(-46%); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-tide { animation: flood var(--duration-tide) var(--ease-out-soft) both; }
+    @keyframes flood { from { translate: 22% 0; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+  }
   .hero-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: clamp(4rem, 10vw, 9rem); }
   .hero-top img { width: 168px; }
   .folio { font: 600 var(--text-meta)/1 var(--font-text); letter-spacing: 0.04em; color: var(--color-muted); }
@@ -129,7 +133,63 @@
   .post-bottom { display: flex; justify-content: space-between; align-items: end; gap: 4cqw; }
   .post .p-title { font: 700 8.2cqw/0.98 var(--font-display); letter-spacing: -0.045em; }
   .post .dots { display: flex; gap: 1cqw; } .post .dots span { width: 3.2cqw; height: 3.2cqw; border-radius: 50%; }
-  .tides { position: absolute; left: 0; right: 0; top: 22%; height: 52%; }
+  .post-tide { position: absolute; right: -18%; top: 14%; width: 108%; max-width: none; }
+  .slide .field--ground { background: url('assets/grounds/15-carbon-current.webp') center / cover; }
+
+  /* Tides */
+  .tide-grid { display: grid; gap: var(--space-4); }
+  @media (min-width: 56em) { .tide-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tide-tile { border-radius: var(--radius-card); overflow: hidden; display: grid; align-content: space-between; gap: var(--space-5); padding: var(--space-8); }
+  .tide-tile--wide { grid-column: 1 / -1; }
+  .tide-tile img.bleed { margin-inline: calc(var(--space-8) * -1); width: calc(100% + var(--space-8) * 2); max-width: none; }
+  .tide-art { margin: calc(var(--space-8) * -1) calc(var(--space-8) * -1) 0; }
+  .chart { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; margin-left: calc(var(--space-8) * -1); }
+  .handoff { margin-inline: calc(var(--space-8) * -1); }
+  .chart-labels { position: relative; }
+  .chart-labels span { position: absolute; left: var(--space-3); translate: 0 -50%; font-size: var(--text-meta); line-height: 1.2; white-space: nowrap; }
+  .chart-labels b { font-variant-numeric: tabular-nums; }
+  .handoff { position: relative; }
+  .handoff span { position: absolute; translate: -50% calc(-100% - 14px); font-size: var(--text-meta); font-weight: 600; white-space: nowrap; }
+  .handoff span.end { translate: -100% calc(-100% - 14px); }
+  .handoff span.start { translate: -12% calc(-100% - 14px); }
+  .chart-labels i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
+  .handoff-steps { display: none; margin: 0; padding-left: 1.2em; font-size: var(--text-small); font-weight: 600; }
+  @media (max-width: 40em) {
+    .chart { grid-template-columns: minmax(0, 1fr); }
+    .chart-labels { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); padding: var(--space-4) var(--space-8) 0; }
+    .chart-labels span { position: static; translate: none; }
+    .handoff span { display: none; }
+    .handoff-steps { display: block; }
+  }
+  .rules-list { margin: 0; padding-left: 1.1em; display: grid; gap: var(--space-2); }
+  .closing-tide { display: block; width: 100%; height: auto; }
+
+  /* Bars, grounds, icons, photography */
+  .media-grid { display: grid; gap: var(--space-4); }
+  @media (min-width: 56em) { .media-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .bars { height: 64px; width: auto; overflow: visible; }
+  .bars rect { fill: var(--p-blue); transform-box: fill-box; transform-origin: center; }
+  .bars-row { display: flex; align-items: center; gap: var(--space-8); flex-wrap: wrap; }
+  .avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--p-night); display: grid; place-items: center; }
+  .avatar .bars { height: 34px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .is-working .bars rect { animation: wave var(--duration-wave) var(--ease-standard) infinite alternate; }
+    .is-working .bars rect:nth-child(2) { animation-delay: -120ms; animation-duration: 300ms; }
+    .is-working .bars rect:nth-child(3) { animation-delay: -60ms; animation-duration: 240ms; }
+    @keyframes wave { from { scale: 1 1; } to { scale: 1 0.45; } }
+  }
+  .ground { aspect-ratio: 16 / 10; border-radius: var(--radius-card); background-size: cover; background-position: center; display: flex; align-items: end; padding: var(--space-4); }
+  .ground span { background: var(--p-mist); color: var(--p-night); border-radius: var(--radius-pill); padding: 2px var(--space-3); font-size: var(--text-meta); font-weight: 600; }
+  .icons-way { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr)); gap: var(--space-4); }
+  .icons-way figure { display: grid; gap: var(--space-2); justify-items: center; text-align: center; font-size: var(--text-meta); }
+  .icons-way img { width: 88px; height: 88px; }
+  .icons-ui { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .icons-ui span { width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--color-line); border-radius: var(--radius-control); color: var(--color-ink); }
+  .photos { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr)); }
+  .photos figure { display: grid; gap: var(--space-2); }
+  .photos img { aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-card); width: 100%; }
+  .photos figcaption { font-size: var(--text-meta); }
+  .photos .credit { color: var(--color-muted); }
 
   /* Do and don't */
   .dd { display: grid; gap: var(--space-4); }
@@ -143,7 +203,6 @@
 <body>
 
 <header class="hero" data-surface="night">
-  <div class="field" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hero-top">
       <img src="assets/logo/capptus-negative.png" alt="Capptus">
@@ -158,6 +217,7 @@
         <a class="button button--secondary" href="tokens/capptus-2027.json">Ver los tokens</a>
       </div>
     </div>
+    <img class="hero-tide" src="assets/tides/flood.svg" alt="">
   </div>
 </header>
 
@@ -300,6 +360,126 @@
     </div>
   </section>
 
+  <section class="section" data-surface="night" aria-labelledby="t-mareas">
+    <div class="wrap rail">
+      <div class="rail-label"><span class="dot-label">mareas</span></div>
+      <div class="rail-body stack">
+        <h2 class="type-h2" id="t-mareas">La marea es la línea con volumen.</h2>
+        <p class="type-lead muted">Una línea es una solicitud. Una marea son muchas: bandas de la paleta que siguen el mismo camino. Hay dos formas. La lengua entra por un borde y termina en punta redonda. La cinta cruza la pieza de lado a lado.</p>
+        <div class="tide-grid">
+          <div class="tide-tile" data-surface="sand">
+            <div class="tide-art"><img src="assets/tides/ebb.svg" alt="Marea menguante: siete bandas que entran por la izquierda y terminan en punta."></div>
+            <div><span class="dot-label">marea menguante</span><p class="muted" style="margin-top:var(--space-3)">Lengua sobre White Sand. Portadas de redes, aperturas de capítulo.</p></div>
+          </div>
+          <div class="tide-tile" data-surface="night" style="outline:1px solid var(--p-mist-18);outline-offset:-1px">
+            <div class="tide-art"><img src="assets/tides/flood.svg" alt=""></div>
+            <div><span class="dot-label">marea creciente</span><p class="muted" style="margin-top:var(--space-3)">Lengua sobre Desert Night. La portada de este sistema.</p></div>
+          </div>
+          <div class="tide-tile tide-tile--wide" data-surface="mist">
+            <div><span class="dot-label">la marea como gráfica</span><p class="muted" style="margin-top:var(--space-3)">El ancho de cada banda es el número y no cambia a lo largo de la banda. Cada banda lleva su etiqueta, así el color nunca es la única pista.</p></div>
+            <figure class="chart">
+              <img src="assets/tides/chart.svg" alt="Gráfica ilustrativa: conversaciones por canal. WhatsApp 46%, web 28%, teléfono 18%, correo 8%.">
+              <div class="chart-labels" aria-hidden="true">
+                <span style="top:28.1%"><i style="background:var(--p-cortez)"></i><b>46%</b> WhatsApp</span>
+                <span style="top:51.1%"><i style="background:var(--p-blue)"></i><b>28%</b> Web</span>
+                <span style="top:65.3%"><i style="background:var(--p-oasis)"></i><b>18%</b> Teléfono</span>
+                <span style="top:73.4%"><i style="background:var(--p-clay)"></i><b>8%</b> Correo</span>
+              </div>
+            </figure>
+            <span class="note">Ilustrativo · Conversaciones por canal</span>
+          </div>
+          <div class="tide-tile tide-tile--wide" data-surface="mist">
+            <div><span class="dot-label">la línea sobre la marea</span><p class="muted" style="margin-top:var(--space-3)">El relevo: la línea azul viaja sobre la marea y cada punto es un paso con nombre.</p></div>
+            <figure class="handoff">
+              <img src="assets/tides/handoff.svg" alt="Ilustrativo: un mensaje llega, el agente responde, se llena la ficha y la persona correcta llama.">
+              <span class="start" style="left:8.3%;top:47%">Llega el mensaje</span>
+              <span style="left:36.7%;top:42%">Responde el agente</span>
+              <span style="left:65.6%;top:31.1%">Se llena la ficha</span>
+              <span class="end" style="left:94%;top:30.2%">Llama la persona correcta</span>
+            </figure>
+            <ol class="handoff-steps"><li>Llega el mensaje</li><li>Responde el agente</li><li>Se llena la ficha</li><li>Llama la persona correcta</li></ol>
+            <span class="note">Ilustrativo</span>
+          </div>
+        </div>
+        <ul class="rules-list" style="margin-top:var(--space-10)">
+          <li>Siempre entra por un borde. Nunca flota completa dentro del marco.</li>
+          <li>De 3 a 7 bandas, solo de la paleta, sin repetir un color junto a sí mismo.</li>
+          <li>Nunca texto encima. El texto va al lado, sobre el fondo.</li>
+          <li>Una marea por vista. Si hay marea, el degradado se queda atrás o no va.</li>
+          <li>Movimiento: la creciente entra una vez desde su borde en 1.4 segundos y se queda quieta. Sin ciclos. Con movimiento reducido, aparece en su lugar.</li>
+          <li>Se dibujan con <code>scripts/tides.py</code> desde los tokens. Nadie las redibuja a mano.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-surface="sand" aria-labelledby="t-imagen">
+    <div class="wrap rail">
+      <div class="rail-label"><span class="dot-label">imagen</span></div>
+      <div class="rail-body stack">
+        <h2 class="type-h2" id="t-imagen">Las barras, los fondos, los íconos y las fotos.</h2>
+
+        <h3 class="type-h3">Las barras</h3>
+        <p class="muted">Las tres barras del logo viven solas para decir una cosa: un agente está trabajando. En reposo tienen las proporciones exactas del logo. Se mueven solo mientras el agente habla o procesa, y vuelven a su lugar al terminar.</p>
+        <div class="bars-row" id="bars-demo">
+          <figure class="avatar" aria-label="Avatar del agente"><svg class="bars" viewBox="0 0 445 868" aria-hidden="true"><rect x="0" y="68" width="89" height="450" rx="2"/><rect x="177" y="1" width="89" height="866" rx="2"/><rect x="356" y="186" width="89" height="473" rx="2"/></svg></figure>
+          <svg class="bars" viewBox="0 0 445 868" role="img" aria-label="Las barras en reposo"><rect x="0" y="68" width="89" height="450" rx="2"/><rect x="177" y="1" width="89" height="866" rx="2"/><rect x="356" y="186" width="89" height="473" rx="2"/></svg>
+          <button class="button button--primary" type="button" aria-pressed="false" id="bars-toggle">Simular que el agente habla</button>
+        </div>
+
+        <h3 class="type-h3" style="margin-top:var(--space-12)">Los fondos degradados</h3>
+        <p class="muted">Son el clima, no la idea. Tres familias y 18 archivos, y ninguno nuevo: se elige de la biblioteca. El color vive en la orilla, nunca hay texto encima y nunca comparten vista con una marea al frente.</p>
+        <div class="media-grid">
+          <div class="ground" style="background-image:url('assets/grounds/01-tidal-fold.webp')"><span>Claro · 10 archivos</span></div>
+          <div class="ground" style="background-image:url('assets/grounds/12-deep-tide.webp')"><span>Azul profundo · 4</span></div>
+          <div class="ground" style="background-image:url('assets/grounds/15-carbon-current.webp')"><span>Carbón · 4</span></div>
+        </div>
+
+        <h3 class="type-h3" style="margin-top:var(--space-12)">Los íconos</h3>
+        <p class="muted">Dos familias que no se mezclan. Los ilustrativos están dibujados a mano, con tinta Night y acentos planos, y solo se usan grandes: 64 px o más. Los funcionales son de trazo, 24 px, 1.75 de grosor y puntas redondas, en el color de la tinta, y se usan solo para acciones de interfaz.</p>
+        <div class="icons-way" data-surface="mist" style="border-radius:var(--radius-card);padding:var(--space-6)">
+          <figure><img src="assets/icons/way/01-seedling-discover.svg" alt=""><figcaption>Descubrir</figcaption></figure>
+          <figure><img src="assets/icons/way/02-budding-design.svg" alt=""><figcaption>Diseñar</figcaption></figure>
+          <figure><img src="assets/icons/way/03-growing-build.svg" alt=""><figcaption>Construir</figcaption></figure>
+          <figure><img src="assets/icons/way/04-nurturing-integrate.svg" alt=""><figcaption>Integrar</figcaption></figure>
+          <figure><img src="assets/icons/way/05-pruning-test-train.svg" alt=""><figcaption>Probar y entrenar</figcaption></figure>
+          <figure><img src="assets/icons/way/06-harvest-deploy.svg" alt=""><figcaption>Lanzar</figcaption></figure>
+          <figure><img src="assets/icons/way/07-regrowth-optimize-grow.svg" alt=""><figcaption>Optimizar y crecer</figcaption></figure>
+        </div>
+        <div class="icons-ui" aria-label="Íconos funcionales, borrador">
+          <span title="Menú"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h10"/></svg></span>
+          <span title="Cerrar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+          <span title="Avanzar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h14M13.5 6.5L19 12l-5.5 5.5"/></svg></span>
+          <span title="Sale del sitio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H5.5A1.5 1.5 0 0 0 4 6.5v12A1.5 1.5 0 0 0 5.5 20h12a1.5 1.5 0 0 0 1.5-1.5V15M13 4h7v7M20 4l-9 9"/></svg></span>
+          <span title="Reproducir"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg></span>
+          <span title="Pausa"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13"/></svg></span>
+          <span title="Descargar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg></span>
+          <span title="Buscar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></span>
+          <span title="Hecho"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.5 4.5L19.5 7"/></svg></span>
+          <span title="Abrir"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+          <span title="Cerrar sección"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/></svg></span>
+          <span title="Desplegar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5l6 6 6-6"/></svg></span>
+        </div>
+        <p class="type-meta muted">Los funcionales son un borrador para que diseño los afine. La flecha nunca va en un enlace: es para avanzar en un carrusel o un paso.</p>
+
+        <h3 class="type-h3" style="margin-top:var(--space-12)">La fotografía</h3>
+        <p class="muted">Tres registros. Lugar: Baja amplia y tranquila, con aire para una placa. Materia: la línea y la marea hechas objeto, papel y vidrio azul dentro del paisaje. Personas: solo fotos reales, con su consentimiento registrado. Por ahora el lugar y la materia son imágenes generadas, y lo dicen.</p>
+        <div class="photos">
+          <figure><img src="assets/imagery/12-cauces-que-conectan.jpg" alt="Canales de agua turquesa entre bancos de arena clara, vistos desde arriba." loading="lazy"><figcaption><b>Lugar</b> · Cauces que conectan <span class="credit">· Capptus concept imagery</span></figcaption></figure>
+          <figure><img src="assets/imagery/14-nuevo-horizonte.jpg" alt="Una duna clara baja hacia un mar azul, con cerros al fondo." loading="lazy"><figcaption><b>Lugar</b> · Nuevo horizonte <span class="credit">· Capptus concept imagery</span></figcaption></figure>
+          <figure><img src="assets/imagery/18-territorio-en-capas.jpg" alt="Capas de papel arena y terracota forman un relieve por el que corre un río azul." loading="lazy"><figcaption><b>Materia</b> · Territorio en capas <span class="credit">· Capptus concept imagery</span></figcaption></figure>
+          <figure><img src="assets/imagery/06-una-linea-mas-capacidad.jpg" alt="Un prisma de vidrio sobre arena clara abre una línea azul en muchas líneas." loading="lazy"><figcaption><b>Materia</b> · Una línea, más capacidad <span class="credit">· Capptus concept imagery</span></figcaption></figure>
+        </div>
+        <ul class="rules-list">
+          <li>La foto es lugar, no prueba. Nunca junto a un cliente, una cifra o una cita.</li>
+          <li>Luz natural de Baja, sombras honestas, mucho aire. Sin filtros teal y naranja.</li>
+          <li>Ninguna persona generada en la marca de Capptus.</li>
+          <li>De noche, la foto se oscurece con un velo de Cortez Blue, como en el sitio.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="section" data-surface="cortez" aria-labelledby="t-comp">
     <div class="wrap rail">
       <div class="rail-label"><span class="dot-label">componentes</span></div>
@@ -329,12 +509,12 @@
         <div class="formats">
           <div>
             <div class="slide" data-surface="night">
-              <div class="field" aria-hidden="true"></div>
+              <div class="field field--ground" aria-hidden="true" style="position:absolute;inset:0"></div>
               <div class="slide-inner" style="position:absolute;z-index:1">
                 <span class="dot-label s-label">propuesta</span>
                 <div>
                   <p class="s-title">El crecimiento, construido para tu operación.</p>
-                  <p class="s-line" style="margin-top:2cqw;color:var(--color-muted)">Portada · Desert Night · campo degradado en la orilla</p>
+                  <p class="s-line" style="margin-top:2cqw;color:var(--color-muted)">Portada · Desert Night · campo degradado de la familia carbón</p>
                 </div>
                 <div class="s-foot"><img src="assets/logo/capptus-negative.png" alt="Capptus"><span>Capptus · 2027 / 01</span></div>
               </div>
@@ -349,20 +529,14 @@
             </div>
           </div>
           <div class="post" data-surface="night">
-            <svg class="tides" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M0 40 C120 0 200 90 400 30 L400 70 C200 130 120 40 0 80Z" fill="#16365C"/>
-              <path d="M0 80 C120 40 200 130 400 70 L400 100 C200 160 120 70 0 110Z" fill="#0094E2"/>
-              <path d="M0 110 C120 70 200 160 400 100 L400 125 C200 185 120 95 0 135Z" fill="#4FA395"/>
-              <path d="M0 135 C120 95 200 185 400 125 L400 145 C200 205 120 115 0 155Z" fill="#D4D65A"/>
-              <path d="M0 155 C120 115 200 205 400 145 L400 165 C200 225 120 135 0 175Z" fill="#C87961"/>
-            </svg>
+            <img class="post-tide" src="assets/tides/flood.svg" alt="">
             <div class="post-inner">
               <div class="post-top"><img src="assets/logo/capptus-negative.png" alt="Capptus"><span>2027 / 06</span></div>
-              <div class="post-bottom"><p class="p-title">Marea alta</p><div class="dots" aria-hidden="true"><span style="background:#16365C"></span><span style="background:#0094E2"></span><span style="background:#4FA395"></span><span style="background:#D4D65A"></span><span style="background:#C87961"></span></div></div>
+              <div class="post-bottom"><p class="p-title">Marea creciente</p><div class="dots" aria-hidden="true"><span style="background:var(--p-cortez)"></span><span style="background:var(--p-blue)"></span><span style="background:var(--p-oasis)"></span><span style="background:var(--p-sand)"></span><span style="background:var(--p-clay)"></span><span style="background:var(--p-bloom)"></span><span style="background:var(--p-mist)"></span></div></div>
             </div>
           </div>
         </div>
-        <p class="muted">El post sigue el marco del Color Atlas: logo arriba a la izquierda, folio arriba a la derecha, la idea abajo a la izquierda, un solo campo en medio. Las mareas como firma están propuestas, no aprobadas.</p>
+        <p class="muted">El post sigue el marco del Color Atlas: logo arriba a la izquierda, folio arriba a la derecha, la idea abajo a la izquierda, un solo campo en medio. Los tamaños de decks, redes y documentos siguen propuestos hasta probarse en piezas reales.</p>
       </div>
     </div>
   </section>
@@ -402,10 +576,21 @@
 </main>
 
 <footer data-surface="night">
+  <img class="closing-tide" src="assets/tides/ribbon-night.svg" alt="">
   <div class="wrap">
     <img src="assets/logo/capptus-negative.png" alt="Capptus">
-    <span class="type-meta muted">Capptus 2027 · versión 2027.1.0 · vigente al 10 de diciembre de 2026</span>
+    <span class="type-meta muted">Capptus 2027 · versión 2027.2.0 · vigente al 11 de diciembre de 2026</span>
   </div>
 </footer>
+<script>
+  // The bars move only while the agent works. This button stands in for the agent.
+  const toggle = document.getElementById('bars-toggle');
+  const demo = document.getElementById('bars-demo');
+  toggle.addEventListener('click', () => {
+    const on = demo.classList.toggle('is-working');
+    toggle.setAttribute('aria-pressed', String(on));
+    toggle.textContent = on ? 'Detener' : 'Simular que el agente habla';
+  });
+</script>
 </body>
 </html>

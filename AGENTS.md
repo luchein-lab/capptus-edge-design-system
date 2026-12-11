@@ -8,6 +8,9 @@ Read `DESIGN.md` completely before designing or building anything. Then `tokens/
 - Use token names, never raw hex, in anything you build from this system.
 - A color pair ships only if it is in `tokens/pairs.json`. Add and measure it there first, and mirror it in the website repo's `src/data/pairs.json`.
 - Capptus Blue takes Desert Night lettering. Clay, Bloom and Oasis are grounds, never buttons, links or body text.
+- Tides come only from `scripts/tides.py` and the presets in the JSON. Never draw one by hand, never put text on one, one per view.
+- The logo's bars may appear alone only as the agent (avatar, loader, waveform), in Capptus Blue, at the logo's proportions when still.
+- Gradients: pick from the 18 existing files; never make a new one.
 - Preserve the logo byte for byte (`assets/logo/capptus-original.png`). Never redraw, recolor, retype, stretch or generate a substitute.
 - No invented facts, client names, results or quotes. Made-up examples carry "Ilustrativo" inside the piece.
 - No generated person shown as Capptus staff, a client, a testimonial or a result. Don't generate people for Capptus's own brand.

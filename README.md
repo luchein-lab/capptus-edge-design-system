@@ -1,6 +1,6 @@
 # Capptus 2027 design system
 
-vigente al 2026-12-10 · version 2027.1.0
+vigente al 2026-12-11 · version 2027.2.0
 
 One set of rules for everything Capptus makes: the website, decks, social posts and documents. Built from the 2027 Brand Guidelines and the Color Atlas 2027. The website (`luchein-lab/capptus-website`) is the reference implementation on the web and uses the same values.
 
@@ -20,8 +20,8 @@ One set of rules for everything Capptus makes: the website, decks, social posts 
 2. Capptus Blue is the one signal: the main action, the dot, the drawn line. Its lettering is Desert Night.
 3. Desert Clay, Cactus Bloom and Oasis are whole grounds and story codes, never buttons or links.
 4. Syne 700 for ideas, Inter for facts. No third family.
-5. Signatures: the dot label, the drawn line, the handoff drawing, the record card, the proof card with its source.
-6. Baja is the place. Generated imagery is atmosphere, never proof.
+5. Signatures: the tide, the drawn line, the dot label, the agent bars, the handoff drawing, the record card, the proof card with its source.
+6. Baja is the place. Gradients are weather behind the work. Generated imagery is atmosphere, never proof.
 
 ## Palette
 
@@ -41,10 +41,14 @@ One set of rules for everything Capptus makes: the website, decks, social posts 
 ```sh
 # edit tokens/capptus-2027.json, then:
 python3 scripts/build_tokens.py
+python3 scripts/tides.py          # needs: pip install shapely
 python3 scripts/check_project.py
+
+# compare with the website (a local clone of luchein-lab/capptus-website):
+python3 scripts/check_website.py ../capptus-website
 ```
 
-The check measures all 36 allowed color pairs and the 6 forbidden ones, confirms the CSS is current, that DESIGN.md carries the same palette, that the logo is the master file, and that no em dash slipped in. It doesn't judge taste: a person reviews the result next to `index.html`.
+The check measures all 36 allowed color pairs and the 6 forbidden ones, confirms the CSS and the tides are current, that tides and functional icons use only allowed colors, that DESIGN.md carries the same palette, that the logo is the master file, and that no em dash slipped in. It doesn't judge taste: a person reviews the result next to `index.html`.
 
 Changes go by pull request. A value that changes here changes on the website too (`src/styles/global.css` and `src/data/pairs.json` there).
 
@@ -55,6 +59,10 @@ DESIGN.md            The system: rules, tokens in front matter, formats, do's an
 index.html           Rendered reference, in Spanish
 tokens/              capptus-2027.json (source), capptus-2027.css (generated), pairs.json
 assets/logo/         The original logo (unchanged master), the negative logo, the bars
+assets/tides/        The tides, generated from the tokens (SVG, no background)
+assets/icons/        way/ (illustrative, hand-drawn) and ui/ (functional, drafts)
+assets/grounds/      One sample gradient per family
+assets/imagery/      Four sample images (generated, credited Capptus concept imagery)
 assets/fonts/        Syne 700 and Inter variable, with their OFL licenses
 docs/                Quick guide (es-MX) and decision log
 scripts/             Token build and checks

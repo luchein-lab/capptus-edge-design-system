@@ -1,8 +1,8 @@
 ---
 version: alpha
 name: Capptus 2027
-description: The Capptus design system for every surface (web, decks, social, documents). A cool paper ground, three worlds (Mist, Cortez, Night), one signal blue that means "a system is working for you", three earth accents that live as grounds and codes and never as buttons, Syne 700 for ideas and Inter for facts, Baja as the place, and a single drawn line that shows how a request moves. Built from the 2027 Brand Guidelines and the Color Atlas; the website is its reference implementation.
-valid_as_of: "2026-12-10"
+description: The Capptus design system for every surface (web, decks, social, documents). A cool paper ground, three worlds (Mist, Cortez, Night), one signal blue that means "a system is working for you", three earth accents that live as grounds and codes and never as buttons, Syne 700 for ideas and Inter for facts, Baja as the place, a single drawn line that shows how a request moves, and the tide: that line with volume. Built from the 2027 Brand Guidelines and the Color Atlas; the website is its reference implementation.
+valid_as_of: "2026-12-11"
 structure: "Section order and the grammar of worlds, one signal and accents-as-grounds follow the Oura analysis in VoltAgent/awesome-design-md. No token, name or asset comes from it."
 
 colors:
@@ -150,6 +150,15 @@ components:
     canvas: 1920x1080
     surface: "night | cortez | mist"
     title: "Syne 700, 128px"
+  tide:
+    forms: "tongue | ribbon"
+    bands: "3 to 7 palette colors, outside to inside"
+    source: "tokens/capptus-2027.json tide.presets, drawn by scripts/tides.py into assets/tides/"
+    text: never on top
+  agent-bars:
+    color: "{colors.blue}"
+    rest: "the logo's own proportions"
+    motion: "only while an agent works"
   social-frame:
     canvas: "1080x1080 | 1080x1350 | 1080x1920"
     folio: "Inter 600, 22px, top right: 2027 / 02"
@@ -162,9 +171,9 @@ Source of truth for how Capptus looks and sounds in any medium. Tokens: `tokens/
 
 ## Overview
 
-Capptus designs, builds and runs growth systems. The visual system has to say two things at once: a person made this with care, and there is engineering underneath it. It does that with a place, a line and one blue.
+Capptus designs, builds and runs growth systems. The visual system has to say two things at once: a person made this with care, and there is engineering underneath it. It does that with a place, a line, a tide and one blue.
 
-The place is Baja California: coast, desert, cardón, water that finds its way. It shows up as photography and as color. The line is a single thin Capptus Blue stroke that draws how a request travels from a customer to a person, the way the brand's own diagrams do. The blue is the signal: wherever it appears, something is working for the customer (the main action, the agent, the dot that names a section, the line).
+The place is Baja California: coast, desert, cardón, water that finds its way. It shows up as photography and as color. The line is a single thin Capptus Blue stroke that draws how a request travels from a customer to a person, the way the brand's own diagrams do. The tide is the same line with volume: bands of the palette that follow one path, the way many requests move together. The blue is the signal: wherever it appears, something is working for the customer (the main action, the agent, the dot that names a section, the line).
 
 The ground is cool paper, Ocean Mist, not white. Everything sits on it with generous air. Syne 700, wide and heavy, carries the ideas. Inter carries every fact you actually read.
 
@@ -184,6 +193,7 @@ Three **earth accents**, Desert Clay, Cactus Bloom and Oasis, appear as whole gr
 - Syne for ideas, Inter for facts. Syne never sets a paragraph.
 - Photography leads and the interface recedes to hairlines and quiet labels.
 - One drawn line per idea, and it shows a handoff, not a decoration.
+- One tide per view: the signature graphic. Gradients stay behind it as weather.
 - Pills for actions, soft cards for content, large panels for fields of color.
 - Every made-up example says so inside the piece: "Ilustrativo".
 
@@ -339,16 +349,80 @@ These are the assets Capptus owns. Use them the same way every time: their value
 | **The handoff drawing** | Loose Desert Night outlines with flat accent fills and the blue line running through: the dealership, the hotel, the store. Every step has a named person or system | Marked "Ilustrativo" when made up. People are drawn, never generated |
 | **The record card** | A customer record as the person who answers sees it: a label, one large value, three ruled fields, the measure on the story's accent | Marked "ilustrativo" unless it's a real record with permission |
 | **The proof card** | A whole card in Clay, Oasis or Bloom with Night text: one figure in Syne, what it measures, and a source line | No source line, no card. Client results come only from the approved proof inventory |
-| **The gradient field** | A soft field from the 2027 gradient family (light, deep blue, carbon), color near the edges | A ground behind a panel or cards. Never behind text |
+| **The tide** | The line with volume: palette bands that follow one path. Two forms, the tongue and the ribbon (see Tides) | Adopted 2026-12-11. One per view, never under text, always entering from an edge |
+| **The agent bars** | The three bars of the logo, alone, in Capptus Blue | They mean one thing: an agent is working. At rest they keep the logo's exact proportions (see The agent bars) |
+| **The gradient field** | A soft field from the 2027 gradient family (light, deep blue, carbon), color near the edges | Weather, not the idea. A ground behind a panel or cards. Never behind text (see Gradient fields) |
 | **Baja** | Coast, desert, cardón, light at golden hour and at night | Atmosphere. Never shown as a client, a project or a place we worked |
 
-The bars of the logo (`assets/logo/capptus-bars.png`) already mark the voice agent on the website. Using them on their own elsewhere (an avatar, a loader, a waveform) is a logo-usage decision the guideline doesn't cover: see Known gaps.
+## Tides
+
+Adopted as a signature by the owner on 2026-12-11. Every tide is drawn by `scripts/tides.py` from `tide.presets` in `tokens/capptus-2027.json` into `assets/tides/` (SVG, no background). Nobody draws one by hand: a new tide is a new preset, so a color change reaches every tide.
+
+| Form | What it is | Use |
+|---|---|---|
+| **Tongue** | Nested bands that enter from one edge and end in a rounded tip. Every band keeps its share of the width, so the bands thin together where the tide narrows. `flood` (on Night, enters from the right), `ebb` (on White Sand, enters from the left), `flood-wide` (16:9) | Covers, chapter openers, social frames, the hero of a page |
+| **Ribbon** | Bands stacked along one wave, both ends off the canvas. `ribbon` (on Mist), `ribbon-night` (on Night) | The closing band of a page or deck, a divider between chapters |
+| **Tide chart** | A ribbon whose band widths are numbers. `chart` | Shares of a whole: channels, stages, segments |
+| **Line on the tide** | The drawn line riding above a ribbon on the same wave, one dot per step. `handoff` | The handoff told as one picture: each dot is a named step |
+
+Rules:
+
+- A tide always enters from an edge of the canvas. It never floats whole inside a frame.
+- 3 to 7 bands, palette colors only, never the same color twice in a row.
+- No text on a tide. Text sits beside it, on the ground.
+- One tide per view. A view with a tide has no gradient field in front of it.
+- **In a chart** the width of a band is its number and never changes along the band; the wave is only the path. Every band carries a text label with its value, so color is never the only cue. Five bands at most. Made-up numbers carry "Ilustrativo".
+- **Motion:** a tongue enters once from its own edge (`duration-tide`, 1.4s, `ease-out-soft`) and stays still. A ribbon may reveal from left to right once. Nothing loops. With reduced motion it is simply there.
+
+## The agent bars
+
+The owner approved the logo's bars on their own (2026-12-11). They say one thing: an agent is working for the customer.
+
+- **Uses:** the agent's avatar (bars on a Night disc), a loader while an agent processes, a waveform while it speaks, the marker of the "Talk to our agent" control.
+- **At rest** the bars keep the logo's exact geometry, measured from the master PNG: three bars 89 units wide with 88 between them, heights 450, 866 and 473 on an 868-unit box (`index.html`, "Las barras"). Capptus Blue only. On Blue grounds they don't appear.
+- **In motion** each bar scales on its own center between 45% and 100% of its rest height (`duration-wave`, 260ms). They move only while an agent is actually working and return to rest when it stops. Never as decoration, never looping on a static page.
+- The wordmark itself still never animates, and the bars are never redrawn with other proportions.
+
+## Gradient fields
+
+The 18 atmospheric gradients of 2026-11-13 are the brand's weather. They set a mood behind the work; they are never the idea, because a gradient alone looks like every AI brand (25 of the 134 analyses in awesome-design-md lead with one).
+
+- **Three families, 18 files, no new ones.** Light (10 files, on Mist), deep blue (4, on Cortez), carbon (4, on Night). Pick from the library; nobody makes a new gradient in Canva, Figma or a generator. Samples: `assets/grounds/`. Full set: the website's `src/assets/grounds/` and the brand folder.
+- Color lives near the edges. The middle stays calm.
+- Never text on a field. Text sits on a panel, card or plate with its own surface.
+- One field per view, and never in front of a tide.
+- On the web the grain is a CSS tile, not baked into the file (website departure 7).
+
+## Icons
+
+Two families that never mix in one view.
+
+- **Illustrative icons** (`assets/icons/way/`): drawn by hand, Desert Night outline, flat accents, the warmth the guideline asks for (page 8). The seven Capptus Way stages exist today. Used large only, 64px or more, as moments: a stage, a service, a step. Their sand tone `#D8C5AA` lives only inside these drawings.
+- **Functional icons** (`assets/icons/ui/`): geometric strokes on a 24px grid, 1.75px stroke, round caps and joins, `currentColor`, so they take the ink of their surface. Interface actions only: menu, close, advance, leaves the site, play, pause, download, search, done, open, close a section, expand. Twelve drafts are in the repo for the design lead to refine. No stock icon library.
+- The arrow never sits on a link (links carry no arrows); it advances a carousel or a step.
+- A new illustrative icon is drawn in the same hand as the seven. A new functional icon is drawn on the same grid and stroke.
 
 ## Imagery
 
+### Photography
+
+Three registers:
+
+- **Place.** Baja wide and calm: coast, desert, water finding its way, with room for a plate. Natural light, honest shadows, generous air.
+- **Material.** The line and the tide made physical inside the landscape: blue paper, glass, layered sand and terracotta paper. This is where photography and the signatures meet.
+- **People.** Real photographs of real people only, with their consent recorded. Candid, at work, never posed at a screen.
+
+Today place and material are generated images (the Capptus Image Bank, 2026-10-29). The owner decided on 2026-12-11 to keep them for now, credited "Capptus concept imagery" wherever a credit is possible. Samples: `assets/imagery/`.
+
+- Photography is place, not proof. Never next to a client name, a number or a quote.
+- No teal-and-orange grades, no lens flares, no glossy renders.
+- At night a photograph is graded with a Cortez Blue veil, as on the website (departure 15).
+
+### Other imagery
+
 - **Photography is place, not proof.** Baja landscapes and materials, wide and calm, with room for a plate. Generated scenes are credited "Capptus concept imagery" wherever a credit is possible.
 - **People.** No generated person is ever shown as the Capptus team, a client, a testimonial or a result, and never next to a client name, a number or a quote. On Capptus's own brand no new generated person is made; existing placements are the owner's call (website departure 10). Real photographs of real people need their consent recorded.
-- **Illustration** is the handoff drawing: outline in Night, flat accent fills, the blue line. No 3D, no glossy renders, no stock icons.
+- **Illustration** is the handoff drawing: outline in Night, flat accent fills, the blue line. No 3D, no glossy renders, no stock icons. When the handoff needs to show volume, the line rides on a tide.
 - **Other companies' logos.** Client logos in one ink (Night on light, Mist on dark). Partner logos in their own colors on Mist, unaltered, and only with the partner's current guidelines.
 - **What we don't ship:** purple-to-blue AI gradients, glowing orbs, robots, circuit brains, handshake stock, people pointing at screens, dark mode with neon.
 
@@ -383,8 +457,8 @@ Proposed in this release. The website proves the rules on screen; these carry th
 
 - **Grid:** 96px margins, 12 columns, 24px gutters. The rail is columns 1 to 3. A 72px folio band at the bottom holds the logo (left) and the folio "Capptus · 2027 / 07" (right) in meta.
 - **Scale:** cover 128, title 72, subtitle 40, dot label 32, figure 200 (all Syne 700); statement 44, body 28 (Inter 400), meta 18 (Inter 500). Body never under 24px: decks get read on shared screens.
-- **Masters:** cover (Night or Cortez, gradient field at the edge, logo, title, one line), section opener (a world change with a dot label and one statement), statement (one sentence in Inter on Mist, nothing else), figure (proof card at full slide on its accent with the source line), handoff (the drawn line across the slide, three to five steps), closing (Cortez, one action).
-- **Rhythm:** never two slides of the same world in a row except inside a section. One idea per slide.
+- **Masters:** cover (Night with the `flood-wide` tide, or Cortez with a deep-blue gradient field at the edge; logo, title, one line), section opener (a world change with a dot label and one statement), statement (one sentence in Inter on Mist, nothing else), figure (proof card at full slide on its accent with the source line), handoff (the drawn line across the slide, three to five steps), closing (Cortez, one action).
+- **Rhythm:** never two slides of the same world in a row except inside a section. One idea per slide. The deck closes on the `ribbon-night` band.
 
 ### Social (1080 by 1080, 1080 by 1350, 1080 by 1920)
 
@@ -416,6 +490,7 @@ Write plainly about an action, the customer and the evidence. Show the handoff: 
 - Write in es-MX first and let the Spanish set the layout.
 - Give every number a source line next to it.
 - Leave the logo exactly as the master file has it.
+- Generate a tide from its preset, and let it enter from an edge.
 
 ### Don't
 
@@ -426,7 +501,9 @@ Write plainly about an action, the customer and the evidence. Show the handoff: 
 - Don't add a ninth color, a third family, or a new icon style.
 - Don't stack two bands, slides or posts of the same ground in a row.
 - Don't show a generated person as a client, a team member or a result.
-- Don't redraw, recolor, stretch, outline or animate the logo.
+- Don't redraw, recolor, stretch, outline or animate the logo. The bars alone move only while an agent works.
+- Don't draw a tide by hand, set text on it, or put two in one view.
+- Don't make a new gradient. Pick one of the 18.
 
 ## Responsive behavior
 
@@ -453,11 +530,13 @@ Prompt for an AI design or coding tool: "Use DESIGN.md as the design system. Oce
 |---|---|---|---|
 | 1 | A later edit of the guideline deck (2026-11-30) | Unread; built from the PDF of 2026-11-24 | Owner |
 | 2 | Vector logo | None exists; PNG only | Owner, from the logo's designer |
-| 3 | The logo's bars on their own (agent avatar, loader, waveform) | Used on the website for the agent; not covered by the guideline | Owner |
-| 4 | Tides (the flat ribbon bands of the Color Atlas, Flood tide and Ebb tide) as a signature next to the gradient fields | Proposed, not adopted | Owner |
-| 5 | The Way icons' sand tone `#D8C5AA` | In the icons only, not in the palette | Owner |
+| 3 | The logo's bars on their own | Decided 2026-12-11: approved (see The agent bars) | Owner |
+| 4 | Tides as a signature | Decided 2026-12-11: adopted (see Tides). The tide chart and the line on the tide are new and not yet proven on a shipped piece | Owner, then first pieces |
+| 5 | The Way icons' sand tone `#D8C5AA` | Kept inside the illustrative icons only, not in the palette | Owner |
 | 6 | Generated people on Capptus's own brand | Two placements on the website by the owner; rule open | Owner |
 | 7 | Pitch deck template | Still on the older Living Oasis system | Design lead, from the slide masters above |
 | 8 | Word template (`capptus-doc-template` skill) | Not yet on these tokens | Owner |
-| 9 | Website consumes these tokens from this repo | Today the website keeps its own copy (same values) | Capptus Web project |
+| 9 | Website consumes these tokens from this repo | Recommended after the website's 1.0 launch. Until then the website stays the master on the web, and `scripts/check_website.py` fails when the two disagree | Owner and the Capptus Web project |
 | 10 | Slide, social and document scales | Proposed here; not yet proven on a shipped piece | First pieces made with them |
+| 11 | Real photography of Baja and of Capptus people | Decided 2026-12-11: not now. Generated place and material images stay, credited | Owner |
+| 12 | Functional icons | Twelve drafts in `assets/icons/ui/`; to be refined and completed | Design lead |

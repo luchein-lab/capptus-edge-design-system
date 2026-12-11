@@ -2,8 +2,8 @@
   "$description": "Capptus 2027 design tokens. Source of truth for every surface. Values match the reference implementation in luchein-lab/capptus-website (src/styles/global.css, commit da289c7, 2026-12-08). Edit here, then run python3 scripts/build_tokens.py.",
   "$extensions": {
     "capptus": {
-      "version": "2027.1.0",
-      "valid_as_of": "2026-12-10",
+      "version": "2027.2.0",
+      "valid_as_of": "2026-12-11",
       "sources": [
         "Our Brand 2027 Brand Guidelines, PDF, 37 pages, exported 2026-11-24 (pages 4 to 9)",
         "Color Atlas 2027, eight studies, 2026-11-27 (fixes three hex labels the PDF prints wrong)",
@@ -13,62 +13,305 @@
   },
   "color": {
     "palette": {
-      "mist":   { "$type": "color", "$value": "#F7F8FA", "$description": "Ocean Mist. The main ground." },
-      "sand":   { "$type": "color", "$value": "#EFF0EA", "$description": "White Sand. The second ground, to alternate bands." },
-      "night":  { "$type": "color", "$value": "#242322", "$description": "Desert Night. The ink, and the night world." },
-      "cortez": { "$type": "color", "$value": "#16365C", "$description": "Cortez Blue. The deep world; links and dot labels on light grounds." },
-      "blue":   { "$type": "color", "$value": "#0094E2", "$description": "Capptus Blue. The signal: the main action, the dot, the drawn line. Lettering on it is always Desert Night." },
-      "clay":   { "$type": "color", "$value": "#C87961", "$description": "Desert Clay. Accent ground. Codes the retail story." },
-      "bloom":  { "$type": "color", "$value": "#D4D65A", "$description": "Cactus Bloom. Accent ground. Marks the person; focus ring on dark worlds." },
-      "oasis":  { "$type": "color", "$value": "#4FA395", "$description": "Oasis. Accent ground. Codes the hospitality story." }
+      "mist": {
+        "$type": "color",
+        "$value": "#F7F8FA",
+        "$description": "Ocean Mist. The main ground."
+      },
+      "sand": {
+        "$type": "color",
+        "$value": "#EFF0EA",
+        "$description": "White Sand. The second ground, to alternate bands."
+      },
+      "night": {
+        "$type": "color",
+        "$value": "#242322",
+        "$description": "Desert Night. The ink, and the night world."
+      },
+      "cortez": {
+        "$type": "color",
+        "$value": "#16365C",
+        "$description": "Cortez Blue. The deep world; links and dot labels on light grounds."
+      },
+      "blue": {
+        "$type": "color",
+        "$value": "#0094E2",
+        "$description": "Capptus Blue. The signal: the main action, the dot, the drawn line. Lettering on it is always Desert Night."
+      },
+      "clay": {
+        "$type": "color",
+        "$value": "#C87961",
+        "$description": "Desert Clay. Accent ground. Codes the retail story."
+      },
+      "bloom": {
+        "$type": "color",
+        "$value": "#D4D65A",
+        "$description": "Cactus Bloom. Accent ground. Marks the person; focus ring on dark worlds."
+      },
+      "oasis": {
+        "$type": "color",
+        "$value": "#4FA395",
+        "$description": "Oasis. Accent ground. Codes the hospitality story."
+      }
     },
     "derived": {
-      "night-70":     { "$type": "color", "$value": "#61615E", "$description": "Muted text on light grounds. 5.85 on Mist, 5.42 on Sand." },
-      "night-55":     { "$type": "color", "$value": "#838383", "$description": "Control borders on light grounds. 3.57 on Mist." },
-      "night-14":     { "$type": "color", "$value": "#D9DADB", "$description": "Hairlines on light grounds. Decoration." },
-      "mist-72":      { "$type": "color", "$value": "#BCC2CA", "$description": "Muted text on dark worlds. 6.82 on Cortez, 8.75 on Night." },
-      "mist-50":      { "$type": "color", "$value": "#8E939B", "$description": "Control borders on dark worlds. 3.96 on Cortez." },
-      "mist-18":      { "$type": "color", "$value": "#4A5361", "$description": "Hairlines on dark worlds. Decoration." },
-      "error":        { "$type": "color", "$value": "#A0321F", "$description": "Clay taken darker. 6.65 on Mist." },
-      "error-soft":   { "$type": "color", "$value": "#F6E4DF", "$description": "Error alert fill." },
-      "success":      { "$type": "color", "$value": "#1E6A5C", "$description": "Oasis taken darker. 6.04 on Mist." },
-      "success-soft": { "$type": "color", "$value": "#E2EFEC", "$description": "Success alert fill." }
+      "night-70": {
+        "$type": "color",
+        "$value": "#61615E",
+        "$description": "Muted text on light grounds. 5.85 on Mist, 5.42 on Sand."
+      },
+      "night-55": {
+        "$type": "color",
+        "$value": "#838383",
+        "$description": "Control borders on light grounds. 3.57 on Mist."
+      },
+      "night-14": {
+        "$type": "color",
+        "$value": "#D9DADB",
+        "$description": "Hairlines on light grounds. Decoration."
+      },
+      "mist-72": {
+        "$type": "color",
+        "$value": "#BCC2CA",
+        "$description": "Muted text on dark worlds. 6.82 on Cortez, 8.75 on Night."
+      },
+      "mist-50": {
+        "$type": "color",
+        "$value": "#8E939B",
+        "$description": "Control borders on dark worlds. 3.96 on Cortez."
+      },
+      "mist-18": {
+        "$type": "color",
+        "$value": "#4A5361",
+        "$description": "Hairlines on dark worlds. Decoration."
+      },
+      "error": {
+        "$type": "color",
+        "$value": "#A0321F",
+        "$description": "Clay taken darker. 6.65 on Mist."
+      },
+      "error-soft": {
+        "$type": "color",
+        "$value": "#F6E4DF",
+        "$description": "Error alert fill."
+      },
+      "success": {
+        "$type": "color",
+        "$value": "#1E6A5C",
+        "$description": "Oasis taken darker. 6.04 on Mist."
+      },
+      "success-soft": {
+        "$type": "color",
+        "$value": "#E2EFEC",
+        "$description": "Success alert fill."
+      }
     }
   },
   "surface": {
     "$description": "Every band, panel, slide or card declares one ground. The ink, muted, link, focus, dot and label colors follow from it. A component never picks a color for a ground it does not know.",
-    "mist":   { "ground": "{color.palette.mist}",   "ink": "{color.palette.night}", "muted": "{color.derived.night-70}", "line": "{color.derived.night-14}", "link": "{color.palette.cortez}", "focus": "{color.palette.cortez}", "dot": "{color.palette.blue}", "label": "{color.palette.cortez}" },
-    "sand":   { "ground": "{color.palette.sand}",   "ink": "{color.palette.night}", "muted": "{color.derived.night-70}", "line": "{color.derived.night-14}", "link": "{color.palette.cortez}", "focus": "{color.palette.cortez}", "dot": "{color.palette.blue}", "label": "{color.palette.cortez}" },
-    "cortez": { "ground": "{color.palette.cortez}", "ink": "{color.palette.mist}",  "muted": "{color.derived.mist-72}",  "line": "{color.derived.mist-18}",  "link": "{color.palette.mist}",   "focus": "{color.palette.bloom}",  "dot": "{color.palette.blue}", "label": "{color.palette.mist}" },
-    "night":  { "ground": "{color.palette.night}",  "ink": "{color.palette.mist}",  "muted": "{color.derived.mist-72}",  "line": "{color.derived.mist-18}",  "link": "{color.palette.mist}",   "focus": "{color.palette.bloom}",  "dot": "{color.palette.blue}", "label": "{color.palette.mist}" },
-    "blue":   { "ground": "{color.palette.blue}",   "ink": "{color.palette.night}", "muted": "{color.palette.night}",    "line": "{color.palette.night}",    "link": "{color.palette.night}",  "focus": "{color.palette.night}",  "dot": "{color.palette.mist}", "label": "{color.palette.night}" },
-    "clay":   { "ground": "{color.palette.clay}",   "ink": "{color.palette.night}", "muted": "{color.palette.night}",    "line": "{color.palette.night}",    "link": "{color.palette.night}",  "focus": "{color.palette.night}",  "dot": "{color.palette.mist}", "label": "{color.palette.night}" },
-    "bloom":  { "ground": "{color.palette.bloom}",  "ink": "{color.palette.night}", "muted": "{color.palette.night}",    "line": "{color.palette.night}",    "link": "{color.palette.night}",  "focus": "{color.palette.night}",  "dot": "{color.palette.mist}", "label": "{color.palette.night}" },
-    "oasis":  { "ground": "{color.palette.oasis}",  "ink": "{color.palette.night}", "muted": "{color.palette.night}",    "line": "{color.palette.night}",    "link": "{color.palette.night}",  "focus": "{color.palette.night}",  "dot": "{color.palette.mist}", "label": "{color.palette.night}" }
+    "mist": {
+      "ground": "{color.palette.mist}",
+      "ink": "{color.palette.night}",
+      "muted": "{color.derived.night-70}",
+      "line": "{color.derived.night-14}",
+      "link": "{color.palette.cortez}",
+      "focus": "{color.palette.cortez}",
+      "dot": "{color.palette.blue}",
+      "label": "{color.palette.cortez}"
+    },
+    "sand": {
+      "ground": "{color.palette.sand}",
+      "ink": "{color.palette.night}",
+      "muted": "{color.derived.night-70}",
+      "line": "{color.derived.night-14}",
+      "link": "{color.palette.cortez}",
+      "focus": "{color.palette.cortez}",
+      "dot": "{color.palette.blue}",
+      "label": "{color.palette.cortez}"
+    },
+    "cortez": {
+      "ground": "{color.palette.cortez}",
+      "ink": "{color.palette.mist}",
+      "muted": "{color.derived.mist-72}",
+      "line": "{color.derived.mist-18}",
+      "link": "{color.palette.mist}",
+      "focus": "{color.palette.bloom}",
+      "dot": "{color.palette.blue}",
+      "label": "{color.palette.mist}"
+    },
+    "night": {
+      "ground": "{color.palette.night}",
+      "ink": "{color.palette.mist}",
+      "muted": "{color.derived.mist-72}",
+      "line": "{color.derived.mist-18}",
+      "link": "{color.palette.mist}",
+      "focus": "{color.palette.bloom}",
+      "dot": "{color.palette.blue}",
+      "label": "{color.palette.mist}"
+    },
+    "blue": {
+      "ground": "{color.palette.blue}",
+      "ink": "{color.palette.night}",
+      "muted": "{color.palette.night}",
+      "line": "{color.palette.night}",
+      "link": "{color.palette.night}",
+      "focus": "{color.palette.night}",
+      "dot": "{color.palette.mist}",
+      "label": "{color.palette.night}"
+    },
+    "clay": {
+      "ground": "{color.palette.clay}",
+      "ink": "{color.palette.night}",
+      "muted": "{color.palette.night}",
+      "line": "{color.palette.night}",
+      "link": "{color.palette.night}",
+      "focus": "{color.palette.night}",
+      "dot": "{color.palette.mist}",
+      "label": "{color.palette.night}"
+    },
+    "bloom": {
+      "ground": "{color.palette.bloom}",
+      "ink": "{color.palette.night}",
+      "muted": "{color.palette.night}",
+      "line": "{color.palette.night}",
+      "link": "{color.palette.night}",
+      "focus": "{color.palette.night}",
+      "dot": "{color.palette.mist}",
+      "label": "{color.palette.night}"
+    },
+    "oasis": {
+      "ground": "{color.palette.oasis}",
+      "ink": "{color.palette.night}",
+      "muted": "{color.palette.night}",
+      "line": "{color.palette.night}",
+      "link": "{color.palette.night}",
+      "focus": "{color.palette.night}",
+      "dot": "{color.palette.mist}",
+      "label": "{color.palette.night}"
+    }
   },
   "font": {
-    "display": { "$type": "fontFamily", "$value": ["Syne", "Arial", "sans-serif"], "$description": "Syne 700 only. Headlines, dot labels, figures. Never body text, never under 19px on screen." },
-    "text":    { "$type": "fontFamily", "$value": ["Inter", "system-ui", "sans-serif"], "$description": "Inter variable. Everything you read: statements, body, labels, controls." }
+    "display": {
+      "$type": "fontFamily",
+      "$value": [
+        "Syne",
+        "Arial",
+        "sans-serif"
+      ],
+      "$description": "Syne 700 only. Headlines, dot labels, figures. Never body text, never under 19px on screen."
+    },
+    "text": {
+      "$type": "fontFamily",
+      "$value": [
+        "Inter",
+        "system-ui",
+        "sans-serif"
+      ],
+      "$description": "Inter variable. Everything you read: statements, body, labels, controls."
+    }
   },
   "type": {
     "$description": "Web roles are fluid between a 375px phone and a 1440px desktop. Sizes in rem, 1rem = 16px.",
-    "hero":      { "family": "display", "weight": 700, "size": "clamp(2.625rem, 1.5rem + 5vw, 6.5rem)",     "lineHeight": 0.98, "tracking": "-0.045em" },
-    "h1":        { "family": "display", "weight": 700, "size": "clamp(2.5rem, 1.55rem + 4.2vw, 5.5rem)",    "lineHeight": 1.0,  "tracking": "-0.045em" },
-    "h2":        { "family": "display", "weight": 700, "size": "clamp(2.125rem, 1.45rem + 3vw, 4.375rem)",  "lineHeight": 1.02, "tracking": "-0.04em" },
-    "h3":        { "family": "display", "weight": 700, "size": "clamp(1.5rem, 1.27rem + 1vw, 2.125rem)",    "lineHeight": 1.08, "tracking": "-0.035em" },
-    "h4":        { "family": "display", "weight": 700, "size": "clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem)", "lineHeight": 1.2, "tracking": "-0.025em" },
-    "label":     { "family": "display", "weight": 700, "size": "clamp(1.25rem, 1.16rem + 0.4vw, 1.5rem)",   "lineHeight": 0.95, "tracking": "-0.065em" },
-    "figure":    { "family": "display", "weight": 700, "size": "clamp(3.5rem, 2.2rem + 5.6vw, 7.5rem)",     "lineHeight": 0.9,  "tracking": "-0.055em" },
-    "statement": { "family": "text",    "weight": 400, "size": "clamp(1.4375rem, 1.13rem + 1.35vw, 2.375rem)", "lineHeight": 1.2, "tracking": "-0.028em" },
-    "lead":      { "family": "text",    "weight": 400, "size": "clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem)", "lineHeight": 1.5, "tracking": "-0.01em" },
-    "body":      { "family": "text",    "weight": 400, "size": "1.0625rem", "lineHeight": 1.6,  "tracking": "0" },
-    "small":     { "family": "text",    "weight": 400, "size": "0.9375rem", "lineHeight": 1.55, "tracking": "0" },
-    "meta":      { "family": "text",    "weight": 500, "size": "0.8125rem", "lineHeight": 1.5,  "tracking": "0.005em" }
+    "hero": {
+      "family": "display",
+      "weight": 700,
+      "size": "clamp(2.625rem, 1.5rem + 5vw, 6.5rem)",
+      "lineHeight": 0.98,
+      "tracking": "-0.045em"
+    },
+    "h1": {
+      "family": "display",
+      "weight": 700,
+      "size": "clamp(2.5rem, 1.55rem + 4.2vw, 5.5rem)",
+      "lineHeight": 1.0,
+      "tracking": "-0.045em"
+    },
+    "h2": {
+      "family": "display",
+      "weight": 700,
+      "size": "clamp(2.125rem, 1.45rem + 3vw, 4.375rem)",
+      "lineHeight": 1.02,
+      "tracking": "-0.04em"
+    },
+    "h3": {
+      "family": "display",
+      "weight": 700,
+      "size": "clamp(1.5rem, 1.27rem + 1vw, 2.125rem)",
+      "lineHeight": 1.08,
+      "tracking": "-0.035em"
+    },
+    "h4": {
+      "family": "display",
+      "weight": 700,
+      "size": "clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem)",
+      "lineHeight": 1.2,
+      "tracking": "-0.025em"
+    },
+    "label": {
+      "family": "display",
+      "weight": 700,
+      "size": "clamp(1.25rem, 1.16rem + 0.4vw, 1.5rem)",
+      "lineHeight": 0.95,
+      "tracking": "-0.065em"
+    },
+    "figure": {
+      "family": "display",
+      "weight": 700,
+      "size": "clamp(3.5rem, 2.2rem + 5.6vw, 7.5rem)",
+      "lineHeight": 0.9,
+      "tracking": "-0.055em"
+    },
+    "statement": {
+      "family": "text",
+      "weight": 400,
+      "size": "clamp(1.4375rem, 1.13rem + 1.35vw, 2.375rem)",
+      "lineHeight": 1.2,
+      "tracking": "-0.028em"
+    },
+    "lead": {
+      "family": "text",
+      "weight": 400,
+      "size": "clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem)",
+      "lineHeight": 1.5,
+      "tracking": "-0.01em"
+    },
+    "body": {
+      "family": "text",
+      "weight": 400,
+      "size": "1.0625rem",
+      "lineHeight": 1.6,
+      "tracking": "0"
+    },
+    "small": {
+      "family": "text",
+      "weight": 400,
+      "size": "0.9375rem",
+      "lineHeight": 1.55,
+      "tracking": "0"
+    },
+    "meta": {
+      "family": "text",
+      "weight": 500,
+      "size": "0.8125rem",
+      "lineHeight": 1.5,
+      "tracking": "0.005em"
+    }
   },
   "space": {
     "$description": "A 4px base.",
-    "1": "0.25rem", "2": "0.5rem", "3": "0.75rem", "4": "1rem", "5": "1.25rem", "6": "1.5rem", "8": "2rem",
-    "10": "2.5rem", "12": "3rem", "16": "4rem", "20": "5rem", "24": "6rem", "32": "8rem"
+    "1": "0.25rem",
+    "2": "0.5rem",
+    "3": "0.75rem",
+    "4": "1rem",
+    "5": "1.25rem",
+    "6": "1.5rem",
+    "8": "2rem",
+    "10": "2.5rem",
+    "12": "3rem",
+    "16": "4rem",
+    "20": "5rem",
+    "24": "6rem",
+    "32": "8rem"
   },
   "layout": {
     "content-max": "90rem",
@@ -93,43 +336,466 @@
     "duration-overlay": "320ms",
     "ease-standard": "cubic-bezier(0.2, 0, 0, 1)",
     "ease-out-soft": "cubic-bezier(0.33, 1, 0.68, 1)",
-    "ease-main": "cubic-bezier(0.65, 0.01, 0.05, 0.99)"
+    "ease-main": "cubic-bezier(0.65, 0.01, 0.05, 0.99)",
+    "duration-tide": "1400ms",
+    "duration-wave": "260ms"
   },
   "format": {
     "$description": "Fixed canvases outside the web. Sizes in px at the canvas size. Proposed in this release (2026-12-10); not yet used in a shipped piece.",
     "slide": {
-      "canvas": "1920x1080", "margin": 96, "columns": 12, "gutter": 24, "folio-band": 72,
+      "canvas": "1920x1080",
+      "margin": 96,
+      "columns": 12,
+      "gutter": 24,
+      "folio-band": 72,
       "type": {
-        "cover":     { "family": "display", "size": 128, "lineHeight": 0.98, "tracking": "-0.045em" },
-        "title":     { "family": "display", "size": 72,  "lineHeight": 1.02, "tracking": "-0.04em" },
-        "subtitle":  { "family": "display", "size": 40,  "lineHeight": 1.08, "tracking": "-0.035em" },
-        "label":     { "family": "display", "size": 32,  "lineHeight": 0.95, "tracking": "-0.065em" },
-        "figure":    { "family": "display", "size": 200, "lineHeight": 0.9,  "tracking": "-0.055em" },
-        "statement": { "family": "text", "weight": 400, "size": 44, "lineHeight": 1.2,  "tracking": "-0.028em" },
-        "body":      { "family": "text", "weight": 400, "size": 28, "lineHeight": 1.4,  "tracking": "0" },
-        "meta":      { "family": "text", "weight": 500, "size": 18, "lineHeight": 1.4,  "tracking": "0.02em" }
+        "cover": {
+          "family": "display",
+          "size": 128,
+          "lineHeight": 0.98,
+          "tracking": "-0.045em"
+        },
+        "title": {
+          "family": "display",
+          "size": 72,
+          "lineHeight": 1.02,
+          "tracking": "-0.04em"
+        },
+        "subtitle": {
+          "family": "display",
+          "size": 40,
+          "lineHeight": 1.08,
+          "tracking": "-0.035em"
+        },
+        "label": {
+          "family": "display",
+          "size": 32,
+          "lineHeight": 0.95,
+          "tracking": "-0.065em"
+        },
+        "figure": {
+          "family": "display",
+          "size": 200,
+          "lineHeight": 0.9,
+          "tracking": "-0.055em"
+        },
+        "statement": {
+          "family": "text",
+          "weight": 400,
+          "size": 44,
+          "lineHeight": 1.2,
+          "tracking": "-0.028em"
+        },
+        "body": {
+          "family": "text",
+          "weight": 400,
+          "size": 28,
+          "lineHeight": 1.4,
+          "tracking": "0"
+        },
+        "meta": {
+          "family": "text",
+          "weight": 500,
+          "size": 18,
+          "lineHeight": 1.4,
+          "tracking": "0.02em"
+        }
       }
     },
     "social": {
-      "canvases": { "square": "1080x1080", "portrait": "1080x1350", "story": "1080x1920" },
-      "margin": 64, "story-safe-top": 250, "story-safe-bottom": 340,
+      "canvases": {
+        "square": "1080x1080",
+        "portrait": "1080x1350",
+        "story": "1080x1920"
+      },
+      "margin": 64,
+      "story-safe-top": 250,
+      "story-safe-bottom": 340,
       "type": {
-        "title":     { "family": "display", "size": 88, "lineHeight": 0.98, "tracking": "-0.045em" },
-        "label":     { "family": "display", "size": 40, "lineHeight": 0.95, "tracking": "-0.065em" },
-        "figure":    { "family": "display", "size": 220, "lineHeight": 0.9, "tracking": "-0.055em" },
-        "statement": { "family": "text", "weight": 400, "size": 40, "lineHeight": 1.2, "tracking": "-0.028em" },
-        "body":      { "family": "text", "weight": 400, "size": 30, "lineHeight": 1.35, "tracking": "0" },
-        "folio":     { "family": "text", "weight": 600, "size": 22, "lineHeight": 1, "tracking": "0.04em" }
+        "title": {
+          "family": "display",
+          "size": 88,
+          "lineHeight": 0.98,
+          "tracking": "-0.045em"
+        },
+        "label": {
+          "family": "display",
+          "size": 40,
+          "lineHeight": 0.95,
+          "tracking": "-0.065em"
+        },
+        "figure": {
+          "family": "display",
+          "size": 220,
+          "lineHeight": 0.9,
+          "tracking": "-0.055em"
+        },
+        "statement": {
+          "family": "text",
+          "weight": 400,
+          "size": 40,
+          "lineHeight": 1.2,
+          "tracking": "-0.028em"
+        },
+        "body": {
+          "family": "text",
+          "weight": 400,
+          "size": 30,
+          "lineHeight": 1.35,
+          "tracking": "0"
+        },
+        "folio": {
+          "family": "text",
+          "weight": 600,
+          "size": 22,
+          "lineHeight": 1,
+          "tracking": "0.04em"
+        }
       }
     },
     "document": {
-      "page": "Letter 8.5x11in or A4", "margin": "22mm",
+      "page": "Letter 8.5x11in or A4",
+      "margin": "22mm",
       "type": {
-        "title": { "family": "display", "size": "30pt", "lineHeight": 1.02 },
-        "h2":    { "family": "display", "size": "17pt", "lineHeight": 1.1 },
-        "h3":    { "family": "text", "weight": 600, "size": "12pt", "lineHeight": 1.3 },
-        "body":  { "family": "text", "weight": 400, "size": "10.5pt", "lineHeight": 1.5 },
-        "meta":  { "family": "text", "weight": 500, "size": "8.5pt", "lineHeight": 1.4 }
+        "title": {
+          "family": "display",
+          "size": "30pt",
+          "lineHeight": 1.02
+        },
+        "h2": {
+          "family": "display",
+          "size": "17pt",
+          "lineHeight": 1.1
+        },
+        "h3": {
+          "family": "text",
+          "weight": 600,
+          "size": "12pt",
+          "lineHeight": 1.3
+        },
+        "body": {
+          "family": "text",
+          "weight": 400,
+          "size": "10.5pt",
+          "lineHeight": 1.5
+        },
+        "meta": {
+          "family": "text",
+          "weight": 500,
+          "size": "8.5pt",
+          "lineHeight": 1.4
+        }
+      }
+    }
+  },
+  "tide": {
+    "$description": "The tides: the drawn line with volume. Adopted as a signature by the owner on 2026-12-11. scripts/tides.py draws every preset into assets/tides/. Band order runs outside to inside (tongue) or top to bottom (ribbon).",
+    "rules": {
+      "bands": "3 to 7 bands, palette colors only, no color twice in a row",
+      "edge": "A tide always enters from an edge of the canvas. It never floats whole inside a frame",
+      "text": "Never text on a tide. Text sits beside it, on the ground",
+      "one": "One tide per view. A view with a tide has no gradient field in front of it",
+      "data": "In a chart, band width is the number and never varies along the band; every band carries a text label"
+    },
+    "presets": {
+      "flood": {
+        "title": "Marea creciente",
+        "form": "tongue",
+        "ground": "night",
+        "size": [
+          2160,
+          2160
+        ],
+        "bands": [
+          "cortez",
+          "blue",
+          "oasis",
+          "sand",
+          "clay",
+          "bloom",
+          "mist"
+        ],
+        "path": [
+          [
+            0.4,
+            0.5
+          ],
+          [
+            0.56,
+            0.46
+          ],
+          [
+            0.76,
+            0.4
+          ],
+          [
+            0.96,
+            0.37
+          ],
+          [
+            1.3,
+            0.35
+          ]
+        ],
+        "width": [
+          [
+            0,
+            1.0
+          ],
+          [
+            0.12,
+            1.0
+          ],
+          [
+            0.45,
+            0.74
+          ],
+          [
+            0.8,
+            0.9
+          ],
+          [
+            1,
+            0.95
+          ]
+        ],
+        "radius": 0.34,
+        "core": 0.17
+      },
+      "ebb": {
+        "title": "Marea menguante",
+        "form": "tongue",
+        "ground": "sand",
+        "size": [
+          2160,
+          2160
+        ],
+        "bands": [
+          "mist",
+          "bloom",
+          "oasis",
+          "cortez",
+          "blue",
+          "night",
+          "clay"
+        ],
+        "path": [
+          [
+            0.6,
+            0.52
+          ],
+          [
+            0.44,
+            0.47
+          ],
+          [
+            0.24,
+            0.4
+          ],
+          [
+            0.04,
+            0.37
+          ],
+          [
+            -0.3,
+            0.35
+          ]
+        ],
+        "width": [
+          [
+            0,
+            1.0
+          ],
+          [
+            0.12,
+            1.0
+          ],
+          [
+            0.45,
+            0.76
+          ],
+          [
+            0.8,
+            0.9
+          ],
+          [
+            1,
+            0.95
+          ]
+        ],
+        "radius": 0.34,
+        "core": 0.17
+      },
+      "flood-wide": {
+        "title": "Marea creciente, 16:9",
+        "form": "tongue",
+        "ground": "night",
+        "size": [
+          1920,
+          1080
+        ],
+        "bands": [
+          "cortez",
+          "blue",
+          "oasis",
+          "sand",
+          "clay",
+          "bloom",
+          "mist"
+        ],
+        "path": [
+          [
+            0.52,
+            0.55
+          ],
+          [
+            0.64,
+            0.5
+          ],
+          [
+            0.8,
+            0.44
+          ],
+          [
+            0.96,
+            0.42
+          ],
+          [
+            1.25,
+            0.4
+          ]
+        ],
+        "width": [
+          [
+            0,
+            1.0
+          ],
+          [
+            0.12,
+            1.0
+          ],
+          [
+            0.45,
+            0.74
+          ],
+          [
+            0.8,
+            0.9
+          ],
+          [
+            1,
+            0.95
+          ]
+        ],
+        "radius": 0.36,
+        "core": 0.17
+      },
+      "ribbon": {
+        "title": "Banda de cierre",
+        "form": "ribbon",
+        "ground": "mist",
+        "size": [
+          1440,
+          280
+        ],
+        "bands": [
+          "cortez",
+          "blue",
+          "oasis",
+          "sand",
+          "clay",
+          "bloom"
+        ],
+        "wave": [
+          0.16,
+          0.8,
+          0.6
+        ],
+        "band": 0.075,
+        "swell": 0.18
+      },
+      "ribbon-night": {
+        "title": "Banda de cierre sobre Night",
+        "form": "ribbon",
+        "ground": "night",
+        "size": [
+          1440,
+          280
+        ],
+        "bands": [
+          "blue",
+          "oasis",
+          "mist",
+          "clay",
+          "bloom"
+        ],
+        "wave": [
+          0.16,
+          0.8,
+          2.2
+        ],
+        "band": 0.08,
+        "swell": 0.18
+      },
+      "chart": {
+        "title": "Marea como gráfica, ilustrativa",
+        "form": "ribbon",
+        "ground": "mist",
+        "size": [
+          1200,
+          520
+        ],
+        "bands": [
+          "cortez",
+          "blue",
+          "oasis",
+          "clay"
+        ],
+        "values": [
+          46,
+          28,
+          18,
+          8
+        ],
+        "span": 0.62,
+        "wave": [
+          0.06,
+          0.6,
+          0.4
+        ],
+        "center": 0.5
+      },
+      "handoff": {
+        "title": "La línea sobre la marea",
+        "form": "ribbon",
+        "ground": "mist",
+        "size": [
+          1200,
+          420
+        ],
+        "bands": [
+          "oasis",
+          "sand",
+          "clay"
+        ],
+        "wave": [
+          0.1,
+          0.7,
+          1.0
+        ],
+        "band": 0.09,
+        "center": 0.68,
+        "swell": 0.12,
+        "line": {
+          "gap": 0.16,
+          "stroke": 5,
+          "steps": [
+            0.12,
+            0.38,
+            0.64,
+            0.9
+          ]
+        }
       }
     }
   }
