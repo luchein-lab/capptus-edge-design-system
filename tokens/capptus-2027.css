@@ -1,0 +1,183 @@
+/* Capptus 2027 design tokens. GENERATED from tokens/capptus-2027.json by scripts/build_tokens.py.
+   Version 2027.2.0. Do not edit by hand. */
+
+@font-face { font-family: 'Syne'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('../assets/fonts/syne/syne-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Syne'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('../assets/fonts/syne/syne-latin-ext-700-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('../assets/fonts/inter/inter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('../assets/fonts/inter/inter-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
+
+:root {
+  /* Primitives: the only raw hex. */
+  --p-mist: #f7f8fa;
+  --p-sand: #eff0ea;
+  --p-night: #242322;
+  --p-cortez: #16365c;
+  --p-blue: #0094e2;
+  --p-clay: #c87961;
+  --p-bloom: #d4d65a;
+  --p-oasis: #4fa395;
+  --p-night-70: #61615e;
+  --p-night-55: #838383;
+  --p-night-14: #d9dadb;
+  --p-mist-72: #bcc2ca;
+  --p-mist-50: #8e939b;
+  --p-mist-18: #4a5361;
+  --p-error: #a0321f;
+  --p-error-soft: #f6e4df;
+  --p-success: #1e6a5c;
+  --p-success-soft: #e2efec;
+
+  --font-display: 'Syne', 'Arial', sans-serif;
+  --font-text: 'Inter', system-ui, sans-serif;
+
+  --text-hero: clamp(2.625rem, 1.5rem + 5vw, 6.5rem);
+  --text-h1: clamp(2.5rem, 1.55rem + 4.2vw, 5.5rem);
+  --text-h2: clamp(2.125rem, 1.45rem + 3vw, 4.375rem);
+  --text-h3: clamp(1.5rem, 1.27rem + 1vw, 2.125rem);
+  --text-h4: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem);
+  --text-label: clamp(1.25rem, 1.16rem + 0.4vw, 1.5rem);
+  --text-figure: clamp(3.5rem, 2.2rem + 5.6vw, 7.5rem);
+  --text-statement: clamp(1.4375rem, 1.13rem + 1.35vw, 2.375rem);
+  --text-lead: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.9375rem;
+  --text-meta: 0.8125rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  --content-max: 90rem;
+  --gutter: clamp(1.25rem, 0.4rem + 3.6vw, 4rem);
+  --col-gap: clamp(1rem, 0.6rem + 1.4vw, 2rem);
+  --section-space: clamp(5rem, 3.2rem + 7.6vw, 11rem);
+  --radius-control: 0.75rem;
+  --radius-card: clamp(1rem, 0.82rem + 0.8vw, 1.5rem);
+  --radius-panel: clamp(1.5rem, 1.05rem + 1.9vw, 2.75rem);
+  --radius-pill: 999px;
+  --shadow-float: 0 1px 2px rgb(36 35 34 / 0.08), 0 12px 32px rgb(36 35 34 / 0.10);
+  --shadow-modal: 0 24px 72px rgb(36 35 34 / 0.24);
+  --duration-fast: 140ms;
+  --duration-normal: 220ms;
+  --duration-overlay: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-main: cubic-bezier(0.65, 0.01, 0.05, 0.99);
+  --duration-tide: 1400ms;
+  --duration-wave: 260ms;
+}
+
+/* Surfaces. A band, slide, panel or card sets data-surface; the semantic colors follow. */
+:root, [data-surface='mist'] {
+  --color-ground: var(--p-mist);
+  --color-ink: var(--p-night);
+  --color-muted: var(--p-night-70);
+  --color-line: var(--p-night-14);
+  --color-link: var(--p-cortez);
+  --color-focus: var(--p-cortez);
+  --color-dot: var(--p-blue);
+  --color-label: var(--p-cortez);
+}
+[data-surface='sand'] {
+  --color-ground: var(--p-sand);
+  --color-ink: var(--p-night);
+  --color-muted: var(--p-night-70);
+  --color-line: var(--p-night-14);
+  --color-link: var(--p-cortez);
+  --color-focus: var(--p-cortez);
+  --color-dot: var(--p-blue);
+  --color-label: var(--p-cortez);
+}
+[data-surface='cortez'] {
+  --color-ground: var(--p-cortez);
+  --color-ink: var(--p-mist);
+  --color-muted: var(--p-mist-72);
+  --color-line: var(--p-mist-18);
+  --color-link: var(--p-mist);
+  --color-focus: var(--p-bloom);
+  --color-dot: var(--p-blue);
+  --color-label: var(--p-mist);
+}
+[data-surface='night'] {
+  --color-ground: var(--p-night);
+  --color-ink: var(--p-mist);
+  --color-muted: var(--p-mist-72);
+  --color-line: var(--p-mist-18);
+  --color-link: var(--p-mist);
+  --color-focus: var(--p-bloom);
+  --color-dot: var(--p-blue);
+  --color-label: var(--p-mist);
+}
+[data-surface='blue'] {
+  --color-ground: var(--p-blue);
+  --color-ink: var(--p-night);
+  --color-muted: var(--p-night);
+  --color-line: var(--p-night);
+  --color-link: var(--p-night);
+  --color-focus: var(--p-night);
+  --color-dot: var(--p-mist);
+  --color-label: var(--p-night);
+}
+[data-surface='clay'] {
+  --color-ground: var(--p-clay);
+  --color-ink: var(--p-night);
+  --color-muted: var(--p-night);
+  --color-line: var(--p-night);
+  --color-link: var(--p-night);
+  --color-focus: var(--p-night);
+  --color-dot: var(--p-mist);
+  --color-label: var(--p-night);
+}
+[data-surface='bloom'] {
+  --color-ground: var(--p-bloom);
+  --color-ink: var(--p-night);
+  --color-muted: var(--p-night);
+  --color-line: var(--p-night);
+  --color-link: var(--p-night);
+  --color-focus: var(--p-night);
+  --color-dot: var(--p-mist);
+  --color-label: var(--p-night);
+}
+[data-surface='oasis'] {
+  --color-ground: var(--p-oasis);
+  --color-ink: var(--p-night);
+  --color-muted: var(--p-night);
+  --color-line: var(--p-night);
+  --color-link: var(--p-night);
+  --color-focus: var(--p-night);
+  --color-dot: var(--p-mist);
+  --color-label: var(--p-night);
+}
+[data-surface] { background-color: var(--color-ground); color: var(--color-ink); }
+
+/* Type roles. */
+.type-hero { font-family: var(--font-display); font-weight: 700; font-size: var(--text-hero); line-height: 0.98; letter-spacing: -0.045em; }
+.type-h1 { font-family: var(--font-display); font-weight: 700; font-size: var(--text-h1); line-height: 1.0; letter-spacing: -0.045em; }
+.type-h2 { font-family: var(--font-display); font-weight: 700; font-size: var(--text-h2); line-height: 1.02; letter-spacing: -0.04em; }
+.type-h3 { font-family: var(--font-display); font-weight: 700; font-size: var(--text-h3); line-height: 1.08; letter-spacing: -0.035em; }
+.type-h4 { font-family: var(--font-display); font-weight: 700; font-size: var(--text-h4); line-height: 1.2; letter-spacing: -0.025em; }
+.type-label { font-family: var(--font-display); font-weight: 700; font-size: var(--text-label); line-height: 0.95; letter-spacing: -0.065em; }
+.type-figure { font-family: var(--font-display); font-weight: 700; font-size: var(--text-figure); line-height: 0.9; letter-spacing: -0.055em; }
+.type-statement { font-family: var(--font-text); font-weight: 400; font-size: var(--text-statement); line-height: 1.2; letter-spacing: -0.028em; }
+.type-lead { font-family: var(--font-text); font-weight: 400; font-size: var(--text-lead); line-height: 1.5; letter-spacing: -0.01em; }
+.type-body { font-family: var(--font-text); font-weight: 400; font-size: var(--text-body); line-height: 1.6; letter-spacing: 0; }
+.type-small { font-family: var(--font-text); font-weight: 400; font-size: var(--text-small); line-height: 1.55; letter-spacing: 0; }
+.type-meta { font-family: var(--font-text); font-weight: 500; font-size: var(--text-meta); line-height: 1.5; letter-spacing: 0.005em; }

@@ -1,0 +1,295 @@
+{
+  "_about": "Every foreground and background pair Capptus may use, by token name (tokens/capptus-2027.json). Copied from capptus-website src/data/pairs.json (2026-12-06), which the website's build and contrast gate read. scripts/check_project.py measures every pair here. kind: text needs 4.5:1; large (24px, or 18.66px bold) and graphic need 3:1; exempt is measured, not required (disabled controls, decoration). To use a new pair, add it here first, and in the website's copy.",
+  "pairs": [
+    {
+      "fg": "night",
+      "bg": "mist",
+      "kind": "text",
+      "es": "Texto sobre Ocean Mist",
+      "en": "Text on Ocean Mist"
+    },
+    {
+      "fg": "night",
+      "bg": "sand",
+      "kind": "text",
+      "es": "Texto sobre White Sand",
+      "en": "Text on White Sand"
+    },
+    {
+      "fg": "night-70",
+      "bg": "mist",
+      "kind": "text",
+      "es": "Texto secundario sobre Ocean Mist",
+      "en": "Muted text on Ocean Mist"
+    },
+    {
+      "fg": "night-70",
+      "bg": "sand",
+      "kind": "text",
+      "es": "Texto secundario sobre White Sand",
+      "en": "Muted text on White Sand"
+    },
+    {
+      "fg": "cortez",
+      "bg": "mist",
+      "kind": "text",
+      "es": "Enlaces, etiquetas con punto y anillo de foco sobre Ocean Mist",
+      "en": "Links, dot labels and the focus ring on Ocean Mist"
+    },
+    {
+      "fg": "cortez",
+      "bg": "sand",
+      "kind": "text",
+      "es": "Enlaces, etiquetas con punto y anillo de foco sobre White Sand",
+      "en": "Links, dot labels and the focus ring on White Sand"
+    },
+    {
+      "fg": "mist",
+      "bg": "cortez",
+      "kind": "text",
+      "es": "Texto, enlaces y etiquetas sobre Cortez Blue",
+      "en": "Text, links and labels on Cortez Blue"
+    },
+    {
+      "fg": "mist",
+      "bg": "night",
+      "kind": "text",
+      "es": "Texto, enlaces y etiquetas sobre Desert Night",
+      "en": "Text, links and labels on Desert Night"
+    },
+    {
+      "fg": "mist-72",
+      "bg": "cortez",
+      "kind": "text",
+      "es": "Texto secundario sobre Cortez Blue",
+      "en": "Muted text on Cortez Blue"
+    },
+    {
+      "fg": "mist-72",
+      "bg": "night",
+      "kind": "text",
+      "es": "Texto secundario sobre Desert Night",
+      "en": "Muted text on Desert Night"
+    },
+    {
+      "fg": "night",
+      "bg": "blue",
+      "kind": "text",
+      "es": "Botón principal, panel de medición y selección de texto",
+      "en": "Primary button, the measure panel and text selection"
+    },
+    {
+      "fg": "night",
+      "bg": "clay",
+      "kind": "text",
+      "es": "Texto sobre Desert Clay (historia de retail)",
+      "en": "Text on Desert Clay (the retail story)"
+    },
+    {
+      "fg": "night",
+      "bg": "oasis",
+      "kind": "text",
+      "es": "Texto sobre Oasis (historia de hotelería)",
+      "en": "Text on Oasis (the hospitality story)"
+    },
+    {
+      "fg": "night",
+      "bg": "bloom",
+      "kind": "text",
+      "es": "Texto sobre Cactus Bloom (la persona en la cadena del agente)",
+      "en": "Text on Cactus Bloom (the person in the agent chain)"
+    },
+    {
+      "fg": "blue",
+      "bg": "night",
+      "kind": "text",
+      "es": "Línea de marca en Capptus Blue sobre Desert Night (pie y tarjeta para compartir)",
+      "en": "Brand line in Capptus Blue on Desert Night (footer and share card)"
+    },
+    {
+      "fg": "error",
+      "bg": "mist",
+      "kind": "text",
+      "es": "Mensaje de error de un campo",
+      "en": "Field error message"
+    },
+    {
+      "fg": "error",
+      "bg": "error-soft",
+      "kind": "text",
+      "es": "Alerta de error",
+      "en": "Error alert"
+    },
+    {
+      "fg": "success",
+      "bg": "success-soft",
+      "kind": "text",
+      "es": "Alerta de envío correcto",
+      "en": "Success alert"
+    },
+    {
+      "fg": "night-70",
+      "bg": "mist",
+      "kind": "text",
+      "es": "Texto de ejemplo dentro de un campo",
+      "en": "Hint text inside a field"
+    },
+    {
+      "fg": "cortez",
+      "bg": "blue",
+      "kind": "large",
+      "es": "Primera letra de la etiqueta sobre el punto, en superficies claras",
+      "en": "A dot label's first letter over the disc, on light surfaces"
+    },
+    {
+      "fg": "mist",
+      "bg": "blue",
+      "kind": "large",
+      "es": "Primera letra de la etiqueta sobre el punto, en superficies oscuras",
+      "en": "A dot label's first letter over the disc, on dark surfaces"
+    },
+    {
+      "fg": "blue",
+      "bg": "mist",
+      "kind": "graphic",
+      "es": "Línea dibujada, puntos y marcas sobre Ocean Mist",
+      "en": "The drawn line, dots and marks on Ocean Mist"
+    },
+    {
+      "fg": "blue",
+      "bg": "cortez",
+      "kind": "graphic",
+      "es": "Línea dibujada y borde del botón principal sobre Cortez Blue",
+      "en": "The drawn line and the primary button's edge on Cortez Blue"
+    },
+    {
+      "fg": "blue",
+      "bg": "night",
+      "kind": "graphic",
+      "es": "Línea dibujada, interruptor encendido y botón principal sobre Desert Night",
+      "en": "The drawn line, the switch when on and the primary button on Desert Night"
+    },
+    {
+      "fg": "night",
+      "bg": "blue",
+      "kind": "graphic",
+      "es": "Marca de la casilla y perilla del interruptor sobre Capptus Blue",
+      "en": "The check mark and the switch thumb on Capptus Blue"
+    },
+    {
+      "fg": "night-55",
+      "bg": "mist",
+      "kind": "graphic",
+      "es": "Borde de campos, casillas y chips sobre Ocean Mist",
+      "en": "Field, checkbox and chip borders on Ocean Mist"
+    },
+    {
+      "fg": "night-55",
+      "bg": "sand",
+      "kind": "graphic",
+      "es": "Borde de chips y reglas fuertes sobre White Sand",
+      "en": "Chip borders and strong rules on White Sand"
+    },
+    {
+      "fg": "mist-50",
+      "bg": "cortez",
+      "kind": "graphic",
+      "es": "Borde de chips y controles sobre Cortez Blue",
+      "en": "Chip and control borders on Cortez Blue"
+    },
+    {
+      "fg": "mist-50",
+      "bg": "night",
+      "kind": "graphic",
+      "es": "Borde del interruptor apagado sobre Desert Night",
+      "en": "The switch's border when off, on Desert Night"
+    },
+    {
+      "fg": "error",
+      "bg": "mist",
+      "kind": "graphic",
+      "es": "Borde de un campo con error",
+      "en": "An invalid field's border"
+    },
+    {
+      "fg": "bloom",
+      "bg": "cortez",
+      "kind": "graphic",
+      "es": "Anillo de foco sobre Cortez Blue",
+      "en": "Focus ring on Cortez Blue"
+    },
+    {
+      "fg": "bloom",
+      "bg": "night",
+      "kind": "graphic",
+      "es": "Anillo de foco sobre Desert Night",
+      "en": "Focus ring on Desert Night"
+    },
+    {
+      "fg": "mist",
+      "bg": "cortez",
+      "kind": "graphic",
+      "es": "Tarjetas y marcos claros sobre Cortez Blue",
+      "en": "Light cards and frames on Cortez Blue"
+    },
+    {
+      "fg": "blue",
+      "bg": "sand",
+      "kind": "exempt",
+      "es": "El punto detrás de una etiqueta sobre White Sand. Es decoración: la etiqueta se lee en Cortez Blue. Una línea que informa nunca va directo sobre White Sand.",
+      "en": "The disc behind a label on White Sand. Decoration: the label reads in Cortez Blue. A line that carries information never sits straight on White Sand."
+    },
+    {
+      "fg": "night-70",
+      "bg": "night-14",
+      "kind": "exempt",
+      "es": "Botón deshabilitado",
+      "en": "Disabled button"
+    },
+    {
+      "fg": "night-14",
+      "bg": "mist",
+      "kind": "exempt",
+      "es": "Líneas finas entre filas",
+      "en": "Hairlines between rows"
+    }
+  ],
+  "forbidden": [
+    {
+      "fg": "mist",
+      "bg": "blue",
+      "es": "Texto de lectura en Ocean Mist sobre Capptus Blue",
+      "en": "Body text in Ocean Mist on Capptus Blue"
+    },
+    {
+      "fg": "blue",
+      "bg": "mist",
+      "es": "Texto de lectura en Capptus Blue sobre Ocean Mist",
+      "en": "Body text in Capptus Blue on Ocean Mist"
+    },
+    {
+      "fg": "blue",
+      "bg": "sand",
+      "es": "Texto o líneas con información en Capptus Blue sobre White Sand",
+      "en": "Text or informative lines in Capptus Blue on White Sand"
+    },
+    {
+      "fg": "mist",
+      "bg": "clay",
+      "es": "Texto de lectura en Ocean Mist sobre Desert Clay",
+      "en": "Body text in Ocean Mist on Desert Clay"
+    },
+    {
+      "fg": "mist",
+      "bg": "oasis",
+      "es": "Texto en Ocean Mist sobre Oasis",
+      "en": "Text in Ocean Mist on Oasis"
+    },
+    {
+      "fg": "night-70",
+      "bg": "blue",
+      "es": "Texto secundario sobre cualquier acento",
+      "en": "Muted text on any accent"
+    }
+  ]
+}
