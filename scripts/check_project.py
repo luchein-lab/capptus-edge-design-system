@@ -14,6 +14,7 @@ What it checks:
 7. Every tide in tide.presets exists in assets/tides/, uses only palette colors, and (when shapely is
    installed) matches what scripts/tides.py draws today.
 8. Functional icons in assets/icons/ui/ draw in currentColor only, on the 24px grid.
+9. The kits in kits/ are what scripts/build_kits.py generates from the tokens.
 
 It does not prove visual quality, layout or full accessibility. A person still reviews index.html.
 """
@@ -50,6 +51,13 @@ def ratio(a: str, b: str) -> float:
 data = build_tokens.load()
 colors = {**{k: v["$value"] for k, v in data["color"]["palette"].items()},
           **{k: v["$value"] for k, v in data["color"]["derived"].items()}}
+
+# 9. Kits are current.
+import build_kits  # noqa: E402
+for _rel, _text in build_kits.kits(data).items():
+    _p = ROOT / _rel
+    if not _p.exists() or _p.read_text(encoding="utf-8") != _text:
+        failures.append(f"{_rel} is stale: run python3 scripts/build_kits.py")
 
 # 1. Generated CSS is current.
 css_path = ROOT / "tokens" / "capptus-2027.css"
@@ -96,7 +104,7 @@ if hashlib.sha256(logo.read_bytes()).hexdigest() != LOGO_SHA:
     failures.append("assets/logo/capptus-original.png is not the master logo")
 
 # 6. Em dashes.
-texts = [ROOT / "DESIGN.md", ROOT / "README.md", ROOT / "AGENTS.md", ROOT / "index.html", *sorted((ROOT / "docs").glob("*.md"))]
+texts = [ROOT / "DESIGN.md", ROOT / "README.md", ROOT / "AGENTS.md", ROOT / "index.html", *sorted((ROOT / "docs").glob("*.md")), *sorted((ROOT / "kits").rglob("*.md"))]
 for t in texts:
     if t.exists() and "—" in t.read_text(encoding="utf-8"):
         failures.append(f"em dash in {t.relative_to(ROOT)}")
