@@ -65,7 +65,8 @@ assets/grounds/      One sample gradient per family
 assets/imagery/      Four sample images (generated, credited Capptus concept imagery)
 assets/fonts/        Syne 700 and Inter variable, with their OFL licenses
 docs/                Quick guide (es-MX) and decision log
-scripts/             Token build and checks
+kits/                Per-tool kits (es-MX): Claude, Antigravity, ChatGPT, Canva, Figma
+scripts/             Token build, kit build (build_kits.py) and checks
 archive/             Mineral Bloom (Oct 2026) and Raw Bloom: history, not guidance
 ```
 
